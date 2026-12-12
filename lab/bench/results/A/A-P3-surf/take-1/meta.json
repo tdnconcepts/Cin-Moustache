@@ -1,0 +1,10 @@
+{
+  "test": "A-P3-surf",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "fal-ai/nano-banana-2/edit",
+  "jobId": "01a26561-a3dd-7402-9a24-acf9827ca536",
+  "seconds": 13,
+  "costUsdEstimate": 0.08,
+  "output": "output.png"
+}

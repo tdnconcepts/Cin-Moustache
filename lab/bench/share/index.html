@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon chat en vidéo, les essais</title>
+<meta name="claude:search" content="Galerie de vidéos verticales d'un chat générées par différents modèles vidéo, à comparer. On regarde chaque clip, groupé par méthode : à partir de photos, en modifiant une vraie vidéo du chat, ou en remplaçant le chat d'un modèle de scène. Cartes sombres façon écrans de téléphone avec accent orange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f1,#14100d);--ink:light-dark(#22170f,#f6ece2);--soft:light-dark(#6d5a4b,#b9a796);--card:light-dark(#ffffff,#211a15);--line:light-dark(#efdccb,#3a2e25);--or:#e8711c;--hero:#1d130c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hero);color:#fbefe3;padding:40px 16px 36px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+header .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;font-weight:900;margin:0 0 14px}
+header p{margin:0 0 10px;max-width:60ch;color:#e6d3c1}
+.hero{display:flex;gap:12px;justify-content:center}
+.hero video{width:min(46%,240px);aspect-ratio:9/16;object-fit:cover;border-radius:22px;border:3px solid #3a2a1d;background:#000}
+.hero figure{margin:0;text-align:center;font-size:14px;color:#e6d3c1;width:min(46%,240px)}
+.hero figure video{width:100%}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:800;padding:10px 14px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--or);color:#fff;outline:none}
+section{padding:40px 0 8px}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px;font-weight:900}
+.lead{color:var(--soft);margin:0 0 22px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column}
+.c video,.c img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;display:block}
+.c h3{font-size:17px;margin:10px 4px 2px;line-height:1.25}
+.c .m{font-size:13px;color:var(--soft);margin:0 4px}
+.c p{font-size:14.5px;margin:6px 4px 4px}
+.top{border:2px solid var(--or)}
+.tag{display:inline-block;background:var(--or);color:#fff;font-size:13px;font-weight:800;border-radius:999px;padding:1px 10px;margin:8px 4px 0;align-self:flex-start}
+.src .tag{background:var(--soft)}
+footer{padding:40px 16px 56px;color:var(--soft);font-size:14px}
+@media(max-width:760px){header .w{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.c{padding:6px}.c p{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div>
+<h1>Mon chat en vidéo : tous les essais</h1>
+<p>Mon chat, filmé dans la cuisine et pris en photo, puis mis en scène par différents modèles de génération vidéo : ski, surf, danse, saut, petite bêtise…</p>
+<p>Au total, 21 clips réalisés en décembre 2026 avec 12 modèles différents. Les vidéos sont muettes. Le meilleur pour l'instant : <b>Magi-2</b>, avec les cartes entourées en orange.</p>
+</div>
+<div class="hero">
+<figure><video src="v/original.mp4" muted loop playsinline autoplay></video><figcaption>La vraie vidéo</figcaption></figure>
+<figure><video src="v/MG-A3-ski-10s.mp4" muted loop playsinline autoplay></video><figcaption>Le ski de 10 s (Magi-2)</figcaption></figure>
+</div>
+</div></header>
+<nav><div class="w"><a href="#sources">Le vrai chat</a><a href="#photos">À partir des photos</a><a href="#video">À partir de sa vidéo</a><a href="#modele">Dans une scène toute faite</a></div></nav>
+<main class="w" id="app"></main>
+<footer><div class="w">Toutes ces vidéos sont générées, sauf celles marquées « Original ». Essais de recherche, pas un produit fini.</div></footer>
+<script>
+{
+const S=[
+{id:'sources',t:'Le vrai chat',l:'Ce qu’on a donné aux modèles : deux photos, une vidéo de 5 secondes dans la cuisine, et une scène de ski toute faite.',src:1,v:[
+['ref-face-crop','Photo 1','','',1],
+['ref-body-crop','Photo 2','','',1],
+['original','La vraie vidéo','','Filmée au téléphone dans la cuisine.'],
+['template-ski','La scène de ski toute faite','','Avec un autre chat roux, à remplacer.']]},
+{id:'photos',t:'À partir des photos',l:'Le modèle reçoit les photos et invente la scène. Le but : qu’on reconnaisse exactement ce chat.',v:[
+['MG-A3-ski-10s','Ski, 10 secondes','Magi-2','Il pousse, enchaîne les virages et s’arrête face caméra. Le plus réussi.','top'],
+['MG-A2-surf','Surf','Magi-2','Très ressemblant, belle vague.','top'],
+['W-A1-ski','Ski','Wan 3.0','Reconnaissable.'],
+['A-PREMIUM-surf','Surf','Kling O3 Pro',''],
+['A-R2-ski','Ski','Kling O3',''],
+['A-I1-ski','Ski','Kling 3.0','Animé à partir d’une image de ski créée d’abord.'],
+['A-I2-surf','Surf','Seedance 2.0 mini','Animé à partir d’une image de surf créée d’abord.'],
+['A-R1-danse','Danse','Vidu Q2','']]},
+{id:'video',t:'À partir de sa vidéo',l:'On garde la cuisine, la lumière et le cadrage du téléphone, et on change seulement ce que fait le chat. Comparez avec la vraie vidéo en premier.',v:[
+['original','Original','','La vraie vidéo, pour comparer.','src'],
+['MG-B3-saut','Saut sur la table','Magi-2','Le meilleur : la cuisine est identique et le saut est crédible.','top'],
+['M-B1-backflip','Salto arrière','Magi-2','Très fidèle, mais le chat bouge à peine.','top'],
+['MG-B2-drole','Geste drôle','Magi-2','Presque identique à l’original : le geste n’est pas fait.','top'],
+['W-B2-danse','Danse','Wan 3.0','Réussi.'],
+['W-B3-drole','Geste drôle','Wan 3.0','Réussi.'],
+['W-B1-backflip','Salto arrière','Wan 3.0','Plutôt un bond en vrille qu’un vrai salto.'],
+['B-E3-saut','Saut sur la table','Wan 3.0','Le premier essai convaincant.'],
+['B-E4-drole','Geste drôle','HappyWan','Fidèle, mais l’action change à peine.'],
+['B-E5-danse','Danse','FLUX 3.1','Fidèle, mais l’action change à peine.'],
+['B-E6-backflip','Salto arrière','Grok Imagine','Raté.'],
+['B-F1-danse','Danse','Seedance 2.0 mini','Repart seulement de la première image de la vidéo.']]},
+{id:'modele',t:'Dans une scène toute faite',l:'On part de la scène de ski avec un autre chat, et on le remplace par le nôtre en gardant la mise en scène.',v:[
+['template-ski','Original','','La scène de départ.','src'],
+['C-R2-ski','Ski','Recast Pro','Bon remplacement.','top'],
+['C-R1-ski','Ski','Wan 2.2 Animate','Moyen.']]}
+];
+const card=([f,t,m,p,k])=>{
+const media=k===1?`<img src="v/${f}.jpg" alt="${t}" loading="lazy">`:`<video src="v/${f}.mp4" controls muted loop playsinline preload="metadata"></video>`;
+const cls=k==='top'?'c top':k==='src'||m===''?'c src':'c';
+const tag=k==='top'?'<span class="tag">Meilleur modèle</span>':(m===''?'<span class="tag">Original</span>':'');
+return `<div class="${cls}">${media}${tag}<h3>${t}</h3>${m?`<div class="m">${m}</div>`:''}${p?`<p>${p}</p>`:''}</div>`};
+document.getElementById('app').innerHTML=S.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><p class="lead">${s.l}</p><div class="grid">${s.v.map(card).join('')}</div></section>`).join('');
+// une seule vidéo joue à la fois dans la galerie
+document.addEventListener('play',e=>{if(!e.target.closest('#app'))return;for(const v of document.querySelectorAll('#app video'))if(v!==e.target)v.pause()},true);
+}
+</script>
+</body>
+</html>

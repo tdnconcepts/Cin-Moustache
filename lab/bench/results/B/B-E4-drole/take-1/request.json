@@ -1,0 +1,12 @@
+{
+  "endpoint": "alibaba/happy-wan/edit-video",
+  "input": {
+    "prompt": "Keep this exact video: the same cat, the same kitchen, the same objects, the same lighting, the same framing and the same handheld phone camera movement. Only change what the cat does. It must look like real, unedited smartphone footage filmed at home, not a cinematic or generated scene. Change: the cat stops, stands up on its hind legs, looks at the camera and waves one front paw as if saying hello, then walks away as if nothing happened.",
+    "video_url": "@VID_5S_480",
+    "reference_image_urls": [
+      "@REF_FACE"
+    ],
+    "resolution": "480p",
+    "audio": false
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "super-heros",
+  "templateSlug": "super-compagnon",
+  "title": "Super compagnon",
+  "durationSeconds": 20,
+  "aspectRatio": "9:16",
+  "wardrobe": "original red superhero cape and a small red eye mask, no emblem from any existing franchise",
+  "style": "Photorealistic cinematic blockbuster look, golden hour, volumetric light, shallow depth of field, shot on a professional cinema camera",
+  "identity": "The {species} is exactly the animal from the reference photo: {animal}. Keep its exact coat colours, markings, eye colour, ear shape and proportions. It stays a real animal (no human body, no anthropomorphic face). The mask must not hide the eye colour.",
+  "negative": "extra limbs, extra tails, deformed paws, human hands, text, watermark, logo, emblem, existing superhero costume, cartoon",
+  "structure": [
+    { "type": "intro", "seconds": 2, "text": "Avec {name}" },
+    { "type": "shot", "id": "s1" },
+    { "type": "shot", "id": "s2" },
+    { "type": "shot", "id": "s3" },
+    { "type": "outro", "seconds": 3, "text": "{name}, super compagnon" }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "name": "Le guetteur",
+      "seconds": 5,
+      "image": "Vertical 9:16. Heroic low-angle shot: the {species} wearing a red cape and a small red eye mask stands on the ledge of a skyscraper rooftop at sunset, the city skyline behind, cape flowing in the wind.",
+      "motion": "The cape billows in the strong wind, the {species} turns its head toward the city as if hearing a call for help, slow heroic push-in.",
+      "motionReference": "assets/examples-src/super-compagnon.mp4"
+    },
+    {
+      "id": "s2",
+      "name": "L'envol",
+      "seconds": 5,
+      "image": "Vertical 9:16. The {species} in a red cape and small red eye mask leaps through the air between two skyscrapers at golden hour, front paws stretched forward, cape fully extended, city street far below.",
+      "motion": "The {species} glides forward through the air between the buildings, the cape ripples, the camera follows it from the side at the same speed.",
+      "motionReference": null
+    },
+    {
+      "id": "s3",
+      "name": "L'atterrissage",
+      "seconds": 5,
+      "image": "Vertical 9:16. The {species} in a red cape and small red eye mask has just landed in a city square, low camera, dust and leaves swirling, a small crowd in the background starting to applaud.",
+      "motion": "The {species} lands softly, the dust settles, it straightens up proudly, the crowd behind applauds, the cape falls gently.",
+      "motionReference": null
+    }
+  ],
+  "audio": {
+    "music": "marketing/facebook/music.mp3",
+    "musicStart": 24.38,
+    "musicNote": "Morceau provisoire ; ambiance cible « heroic-orchestral ».",
+    "sfx": [
+      { "at": "shot:s1", "offset": 0.1, "type": "whoosh" },
+      { "at": "shot:s2", "offset": 0.1, "type": "whoosh" },
+      { "at": "shot:s3", "offset": 0.5, "type": "thud" },
+      { "at": "outro", "offset": 0.3, "type": "ding" }
+    ]
+  }
+}

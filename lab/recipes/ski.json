@@ -1,0 +1,55 @@
+{
+  "id": "ski",
+  "templateSlug": "roi-des-pistes",
+  "title": "Le roi des pistes",
+  "durationSeconds": 20,
+  "aspectRatio": "9:16",
+  "wardrobe": "red knitted bobble hat, small skis; face fully visible, no goggles",
+  "style": "Photorealistic cinematic look, natural fur detail, shallow depth of field, golden morning light, shot on a professional cinema camera",
+  "identity": "The {species} is exactly the animal from the reference photo: {animal}. Keep its exact coat colours, markings, eye colour, ear shape and proportions. It stays a real animal (no human body, no anthropomorphic face).",
+  "negative": "extra limbs, extra tails, deformed paws, human hands, text, watermark, logo, goggles covering the eyes, cartoon",
+  "structure": [
+    { "type": "intro", "seconds": 2, "text": "Avec {name}" },
+    { "type": "shot", "id": "s1" },
+    { "type": "shot", "id": "s2" },
+    { "type": "shot", "id": "s3" },
+    { "type": "outro", "seconds": 3, "text": "{name}, le roi des pistes" }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "name": "Le départ",
+      "seconds": 5,
+      "image": "Vertical 9:16. At the top of a sunny alpine ski slope at sunrise, the {species} stands on small skis wearing a red knitted bobble hat, ready to go, snowy peaks and a chairlift behind it. Medium wide shot, low camera.",
+      "motion": "The {species} pushes off and starts sliding down the slope toward the camera, the camera tracks backwards smoothly, light snow sparkles in the air.",
+      "motionReference": "assets/examples-src/roi-des-pistes.mp4"
+    },
+    {
+      "id": "s2",
+      "name": "Le slalom",
+      "seconds": 5,
+      "image": "Vertical 9:16. The {species} wearing a red knitted bobble hat carves a turn on small skis in fresh powder, a spray of snow behind it, pine trees on the side of the piste. Dynamic tracking shot at its level.",
+      "motion": "The {species} carves left and right turns in the powder, snow sprays from the skis, handheld tracking shot following alongside at the same speed.",
+      "motionReference": "assets/examples-src/roi-des-pistes.mp4"
+    },
+    {
+      "id": "s3",
+      "name": "Le freinage",
+      "seconds": 5,
+      "image": "Vertical 9:16. Close shot: the {species} in a red knitted bobble hat finishes its run with a sharp stop on small skis, a wall of snow flying toward the camera, proud expression, sunny sky.",
+      "motion": "The {species} skids to a stop throwing a big spray of snow toward the camera, then looks straight into the lens, proud. Slight slow motion.",
+      "motionReference": null
+    }
+  ],
+  "audio": {
+    "music": "marketing/facebook/music.mp3",
+    "musicStart": 24.38,
+    "musicNote": "Morceau provisoire (Pixabay, licence dans marketing/facebook/MUSIC-LICENSE.md) ; une piste par ambiance à choisir : « upbeat-alpine ».",
+    "sfx": [
+      { "at": "shot:s1", "offset": 0.1, "type": "whoosh" },
+      { "at": "shot:s2", "offset": 0.1, "type": "whoosh" },
+      { "at": "shot:s3", "offset": 0.6, "type": "thud" },
+      { "at": "outro", "offset": 0.3, "type": "ding" }
+    ]
+  }
+}

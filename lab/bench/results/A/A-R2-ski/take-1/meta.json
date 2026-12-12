@@ -1,0 +1,10 @@
+{
+  "test": "A-R2-ski",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "fal-ai/kling-video/o3/standard/reference-to-video",
+  "jobId": "01a2656f-ca08-7571-ab87-577b49159682",
+  "seconds": 106,
+  "costUsdEstimate": 0.42,
+  "output": "output.mp4"
+}

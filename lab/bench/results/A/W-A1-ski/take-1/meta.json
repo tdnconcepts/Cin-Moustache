@@ -1,0 +1,10 @@
+{
+  "test": "W-A1-ski",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "alibaba/wan-3.0/reference-to-video",
+  "jobId": "01a2659f-2617-7c01-ae88-98704b7856ef",
+  "seconds": 158,
+  "costUsdEstimate": 0.5,
+  "output": "output.mp4"
+}

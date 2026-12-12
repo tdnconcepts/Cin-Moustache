@@ -1,0 +1,216 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Benchmark vidéo — MyPetMovie</title><style>
+body{font-family:system-ui,sans-serif;background:#fbf3e4;color:#2a1b33;margin:0;padding:20px 28px 120px}h1{margin:0}h2{margin-top:36px;border-bottom:3px solid #f2793a;padding-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.card{background:#fff;border-radius:12px;padding:10px;box-shadow:0 2px 10px rgb(0 0 0/.08)}
+.card.todo{opacity:.55}.m{position:relative}.tag{position:absolute;top:8px;left:8px;background:#f2793a;color:#2a1b33;font-weight:800;font-size:11px;padding:2px 8px;border-radius:99px}.m video,.m img,.empty{width:100%;aspect-ratio:9/16;object-fit:contain;background:#1e1329;border-radius:8px;display:grid;place-items:center;color:#fbf3e4}
+h3{font-size:14px;margin:8px 0 2px}.meta{font-size:12px;color:#5d4b68;margin:2px 0}pre{white-space:pre-wrap;font-size:11px}.score{display:grid;gap:4px;font-size:12px;margin:6px 0}
+.score select{margin-left:4px}.err{font-size:11px;color:#b3261e;word-break:break-word}.score textarea{min-height:40px;font:inherit}#bar{position:fixed;left:0;right:0;bottom:0;background:#1e1329;color:#fbf3e4;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#bar button{background:#f2793a;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}#cmp{position:fixed;inset:0;background:#1e1329;display:none;flex-direction:column;z-index:9}
+#cmp .row{flex:1;display:flex;gap:8px;padding:12px;overflow:auto}#cmp .row>div{flex:1;min-width:200px;color:#fbf3e4;font-size:12px}#cmp video,#cmp img{width:100%;max-height:78vh;object-fit:contain}
+#cmp .ctl{display:flex;gap:10px;align-items:center;padding:10px 16px;color:#fbf3e4}#cmp input[type=range]{flex:1}</style></head><body>
+<h1>Benchmark vidéo — trois cas d'usage</h1><p class="meta">Généré le 11/12/2026 17:45:25 · engagé : $12.04 · Notes enregistrées dans ce navigateur (bouton « Exporter les notes »).</p>
+<h2>Entrées d'origine</h2><div class="grid"><article class="card orig" data-id="VID_5S_480"><div class="m"><video src="inputs/vid-5s-480.mp4" muted loop playsinline controls preload="metadata"></video><span class="tag">▶ VIDÉO</span></div><h3>Vidéo d'origine (480p)</h3><label><input type="checkbox" class="pick"> comparer</label></article><article class="card orig" data-id="REF_FACE"><div class="m"><img src="inputs/ref-face.jpg" alt=""><span class="tag" style="background:#e5d6bd">IMAGE (étape intermédiaire)</span></div><h3>Photo — visage</h3><label><input type="checkbox" class="pick"> comparer</label></article><article class="card orig" data-id="REF_BODY"><div class="m"><img src="inputs/ref-body.jpg" alt=""><span class="tag" style="background:#e5d6bd">IMAGE (étape intermédiaire)</span></div><h3>Photo — corps</h3><label><input type="checkbox" class="pick"> comparer</label></article><article class="card orig" data-id="TPL_SKI"><div class="m"><video src="inputs/tpl-ski-720.mp4" muted loop playsinline controls preload="metadata"></video><span class="tag">▶ VIDÉO</span></div><h3>Template ski (chat roux)</h3><label><input type="checkbox" class="pick"> comparer</label></article></div><h2>A — Photo → aventure (même chat)</h2><div class="grid"><article class="card" data-id="W-A1-ski/take-1"><div class="m"><video src="results/A/W-A1-ski/take-1/output.mp4" muted loop playsinline controls preload="metadata"></video><span class="tag">▶ VIDÉO</span></div>
+<h3>W-A1-ski · take-1</h3>
+<p class="meta">Ski — Wan 3.0 à partir des 2 photos, 720p<br>fal · alibaba/wan-3.0/reference-to-video · 158 s de génération · estimé $0.50</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;The cat from Image 1 and Image 2 skis down a sunny alpine slope wearing a small red knitted hat, carving turns in fresh powder, snow spraying, camera tracking alongside. The cat is exactly the cat from the reference photos: a Somali-type long-haired cat with a ticked ruddy-brown coat, darker dorsal stripe, large tufted ears, green-yellow eyes, white chin and chest, and a very bushy tail with a dark tip. Keep the same face, fur texture, colours, markings and proportions. It stays a real cat with natural anatomy and four paws. Photorealistic, natural fur detail, smooth natural motion, no text, no watermark.&quot;,
+  &quot;reference_image_urls&quot;: [
+    &quot;@REF_FACE&quot;,
+    &quot;@REF_BODY&quot;
+  ],
+  &quot;duration&quot;: 5,
+  &quot;resolution&quot;: &quot;720p&quot;,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;audio&quot;: false
+}</pre></details>
+<div class="score" data-key="W-A1-ski/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Mouvement <select data-c="Mouvement"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article><article class="card" data-id="M-A1-ski/take-1"><div class="m"><div class="empty">échec</div></div><p class="err">Erreur : fal : échec 422 [{&quot;loc&quot;:[&quot;body&quot;],&quot;msg&quot;:&quot;The content could not be processed because it contained material flagged by a content checker.&quot;,&quot;type&quot;:&quot;content_policy_violation&quot;,&quot;url&quot;:&quot;https://docs.fal.ai/errors#content_policy_violation&quot;,&quot;input&quot;:{}}]</p>
+<h3>M-A1-ski · take-1</h3>
+<p class="meta">Ski — Magi-2 à partir des 2 photos (1080p)<br>fal · sand-ai/magi-2/reference-to-video · 509 s de génération · estimé $0.50</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;The cat from the two reference images skis down a sunny alpine slope wearing a small red knitted hat, carving turns in fresh powder, snow spraying, camera tracking alongside. The cat is exactly the cat from the reference photos: a Somali-type long-haired cat with a ticked ruddy-brown coat, darker dorsal stripe, large tufted ears, green-yellow eyes, white chin and chest, and a very bushy tail with a dark tip. Keep the same face, fur texture, colours, markings and proportions. It stays a real cat with natural anatomy and four paws. Photorealistic, natural fur detail, smooth natural motion, no text, no watermark.&quot;,
+  &quot;reference_image_urls&quot;: [
+    &quot;@REF_FACE&quot;,
+    &quot;@REF_BODY&quot;
+  ],
+  &quot;duration&quot;: 5,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;generate_audio&quot;: false
+}</pre></details>
+<div class="score" data-key="M-A1-ski/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Mouvement <select data-c="Mouvement"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article><article class="card" data-id="MG-A1-ski/take-1"><div class="m"><div class="empty">échec</div></div><p class="err">Erreur : fal : échec 422 [{&quot;loc&quot;:[&quot;body&quot;],&quot;msg&quot;:&quot;The content could not be processed because it contained material flagged by a content checker.&quot;,&quot;type&quot;:&quot;content_policy_violation&quot;,&quot;url&quot;:&quot;https://docs.fal.ai/errors#content_policy_violation&quot;,&quot;input&quot;:{}}]</p>
+<h3>MG-A1-ski · take-1</h3>
+<p class="meta">Ski — Magi-2 à partir des 2 photos recadrées sur le chat (1080p)<br>fal · sand-ai/magi-2/reference-to-video · 1054 s de génération · estimé $0.50</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;The cat from the two reference images skis down a sunny alpine slope wearing a small red knitted hat, carving turns in fresh powder, snow spraying, camera tracking alongside. The cat is exactly the cat from the reference photos: a Somali-type long-haired cat with a ticked ruddy-brown coat, darker dorsal stripe, large tufted ears, green-yellow eyes, white chin and chest, and a very bushy tail with a dark tip. Keep the same face, fur texture, colours, markings and proportions. It stays a real cat with natural anatomy and four paws. Photorealistic, natural fur detail, smooth natural motion, no text, no watermark.&quot;,
+  &quot;reference_image_urls&quot;: [
+    &quot;@REF_FACE_CROP&quot;,
+    &quot;@REF_BODY_CROP&quot;
+  ],
+  &quot;duration&quot;: 5,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;generate_audio&quot;: false
+}</pre></details>
+<div class="score" data-key="MG-A1-ski/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Mouvement <select data-c="Mouvement"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article><article class="card" data-id="MG-A2-surf/take-1"><div class="m"><video src="results/A/MG-A2-surf/take-1/output.mp4" muted loop playsinline controls preload="metadata"></video><span class="tag">▶ VIDÉO</span></div>
+<h3>MG-A2-surf · take-1</h3>
+<p class="meta">Surf — Magi-2 avec l'image préparée et les photos recadrées (1080p)<br>fal · sand-ai/magi-2/reference-to-video · 779 s de génération · estimé $0.50</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;The cat (the same cat in all reference images) rides the yellow surfboard on the turquoise wave as in the first reference image, balancing, water spraying, camera following from the side. The cat is exactly the cat from the reference photos: a Somali-type long-haired cat with a ticked ruddy-brown coat, darker dorsal stripe, large tufted ears, green-yellow eyes, white chin and chest, and a very bushy tail with a dark tip. Keep the same face, fur texture, colours, markings and proportions. It stays a real cat with natural anatomy and four paws. Photorealistic, natural fur detail, smooth natural motion, no text, no watermark.&quot;,
+  &quot;reference_image_urls&quot;: [
+    &quot;@STILL_SURF&quot;,
+    &quot;@REF_FACE_CROP&quot;,
+    &quot;@REF_BODY_CROP&quot;
+  ],
+  &quot;duration&quot;: 5,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;generate_audio&quot;: false
+}</pre></details>
+<div class="score" data-key="MG-A2-surf/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Mouvement <select data-c="Mouvement"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article><article class="card" data-id="MG-A3-ski-10s/take-1"><div class="m"><video src="results/A/MG-A3-ski-10s/take-1/output.mp4" muted loop playsinline controls preload="metadata"></video><span class="tag">▶ VIDÉO</span></div>
+<h3>MG-A3-ski-10s · take-1</h3>
+<p class="meta">Ski 10 s — Magi-2 à partir des photos recadrées (tient-il la durée ?)<br>fal · sand-ai/magi-2/reference-to-video · 425 s de génération · estimé $1.00</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;The cat from the two reference images skis down a sunny alpine slope wearing a small red knitted hat: it pushes off, carves several turns in fresh powder with snow spraying, then stops proudly and looks at the camera. Camera tracking alongside. The cat is exactly the cat from the reference photos: a Somali-type long-haired cat with a ticked ruddy-brown coat, darker dorsal stripe, large tufted ears, green-yellow eyes, white chin and chest, and a very bushy tail with a dark tip. Keep the same face, fur texture, colours, markings and proportions. It stays a real cat with natural anatomy and four paws. Photorealistic, natural fur detail, smooth natural motion, no text, no watermark.&quot;,
+  &quot;reference_image_urls&quot;: [
+    &quot;@REF_FACE_CROP&quot;,
+    &quot;@REF_BODY_CROP&quot;
+  ],
+  &quot;duration&quot;: 10,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;generate_audio&quot;: false
+}</pre></details>
+<div class="score" data-key="MG-A3-ski-10s/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Mouvement <select data-c="Mouvement"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article></div><h2>B — Édition de la vidéo personnelle (garder tout, changer l'action)</h2><div class="grid"><article class="card" data-id="W-B1-backflip/take-1"><div class="m"><video src="results/B/W-B1-backflip/take-1/output.mp4" muted loop playsinline controls preload="metadata"></video><span class="tag">▶ VIDÉO</span></div>
+<h3>W-B1-backflip · take-1</h3>
+<p class="meta">backflip — Wan 3.0, sortie 480p (même méthode que B-E3, le meilleur résultat du palier 1)<br>fal · alibaba/wan-3.0/reference-to-video · 291 s de génération · estimé $0.50</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;Video 1 is a real smartphone clip of the cat in Image 1. Reproduce Video 1 exactly (same cat, kitchen, lighting, framing, handheld camera), except: the cat crouches, jumps and does a full backflip in the air, then lands perfectly on its four paws and keeps walking.&quot;,
+  &quot;reference_video_urls&quot;: [
+    &quot;@VID_5S_480&quot;
+  ],
+  &quot;reference_image_urls&quot;: [
+    &quot;@REF_FACE&quot;
+  ],
+  &quot;duration&quot;: 5,
+  &quot;resolution&quot;: &quot;480p&quot;,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;audio&quot;: false
+}</pre></details>
+<div class="score" data-key="W-B1-backflip/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Vidéo d'origine conservée <select data-c="Vidéo d'origine conservée"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article><article class="card" data-id="W-B2-danse/take-1"><div class="m"><video src="results/B/W-B2-danse/take-1/output.mp4" muted loop playsinline controls preload="metadata"></video><span class="tag">▶ VIDÉO</span></div>
+<h3>W-B2-danse · take-1</h3>
+<p class="meta">danse — Wan 3.0, sortie 480p (même méthode que B-E3, le meilleur résultat du palier 1)<br>fal · alibaba/wan-3.0/reference-to-video · 174 s de génération · estimé $0.50</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;Video 1 is a real smartphone clip of the cat in Image 1. Reproduce Video 1 exactly (same cat, kitchen, lighting, framing, handheld camera), except: the cat stands up on its hind legs and dances for a few seconds, swaying and moving its front paws to a rhythm, then drops back on four paws.&quot;,
+  &quot;reference_video_urls&quot;: [
+    &quot;@VID_5S_480&quot;
+  ],
+  &quot;reference_image_urls&quot;: [
+    &quot;@REF_FACE&quot;
+  ],
+  &quot;duration&quot;: 5,
+  &quot;resolution&quot;: &quot;480p&quot;,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;audio&quot;: false
+}</pre></details>
+<div class="score" data-key="W-B2-danse/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Vidéo d'origine conservée <select data-c="Vidéo d'origine conservée"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article><article class="card" data-id="W-B3-drole/take-1"><div class="m"><video src="results/B/W-B3-drole/take-1/output.mp4" muted loop playsinline controls preload="metadata"></video><span class="tag">▶ VIDÉO</span></div>
+<h3>W-B3-drole · take-1</h3>
+<p class="meta">drole — Wan 3.0, sortie 480p (même méthode que B-E3, le meilleur résultat du palier 1)<br>fal · alibaba/wan-3.0/reference-to-video · 173 s de génération · estimé $0.50</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;Video 1 is a real smartphone clip of the cat in Image 1. Reproduce Video 1 exactly (same cat, kitchen, lighting, framing, handheld camera), except: the cat stops, stands up on its hind legs, looks at the camera and waves one front paw as if saying hello, then walks away as if nothing happened.&quot;,
+  &quot;reference_video_urls&quot;: [
+    &quot;@VID_5S_480&quot;
+  ],
+  &quot;reference_image_urls&quot;: [
+    &quot;@REF_FACE&quot;
+  ],
+  &quot;duration&quot;: 5,
+  &quot;resolution&quot;: &quot;480p&quot;,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;audio&quot;: false
+}</pre></details>
+<div class="score" data-key="W-B3-drole/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Vidéo d'origine conservée <select data-c="Vidéo d'origine conservée"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article><article class="card" data-id="M-B1-backflip/take-1"><div class="m"><video src="results/B/M-B1-backflip/take-1/output.mp4" muted loop playsinline controls preload="metadata"></video><span class="tag">▶ VIDÉO</span></div>
+<h3>M-B1-backflip · take-1</h3>
+<p class="meta">Backflip — Magi-2 avec votre vidéo et la photo du visage en référence (1080p)<br>fal · sand-ai/magi-2/reference-to-video · 808 s de génération · estimé $0.50</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;The reference video is a real smartphone clip of the cat shown in the reference image. Reproduce the reference video exactly (same cat, same kitchen, same lighting, same framing, same handheld phone camera movement), except: the cat crouches, jumps and does a full backflip in the air, then lands perfectly on its four paws and keeps walking. It must look like real, unedited smartphone footage.&quot;,
+  &quot;reference_video_urls&quot;: [
+    &quot;@VID_5S_480&quot;
+  ],
+  &quot;reference_image_urls&quot;: [
+    &quot;@REF_FACE&quot;
+  ],
+  &quot;duration&quot;: 5,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;generate_audio&quot;: false
+}</pre></details>
+<div class="score" data-key="M-B1-backflip/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Vidéo d'origine conservée <select data-c="Vidéo d'origine conservée"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article><article class="card" data-id="MG-B1-danse/take-1"><div class="m"><div class="empty">échec</div></div><p class="err">Erreur : fal : échec 504 [{&quot;loc&quot;:[&quot;body&quot;],&quot;msg&quot;:&quot;Downstream service unavailable&quot;,&quot;type&quot;:&quot;downstream_service_unavailable&quot;,&quot;url&quot;:&quot;https://docs.fal.ai/errors#downstream_service_unavailable&quot;,&quot;input&quot;:null}]</p>
+<h3>MG-B1-danse · take-1</h3>
+<p class="meta">danse — Magi-2 (1080p) avec votre vidéo et la photo du visage<br>fal · sand-ai/magi-2/reference-to-video · 188 s de génération · estimé $0.50</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;The reference video is a real smartphone clip of the cat shown in the reference image. Reproduce the reference video exactly (same cat, same kitchen, same lighting, same framing, same handheld phone camera movement), except: the cat stands up on its hind legs and dances for a few seconds, swaying and moving its front paws to a rhythm, then drops back on four paws. It must look like real, unedited smartphone footage.&quot;,
+  &quot;reference_video_urls&quot;: [
+    &quot;@VID_5S_480&quot;
+  ],
+  &quot;reference_image_urls&quot;: [
+    &quot;@REF_FACE_CROP&quot;
+  ],
+  &quot;duration&quot;: 5,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;generate_audio&quot;: false
+}</pre></details>
+<div class="score" data-key="MG-B1-danse/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Vidéo d'origine conservée <select data-c="Vidéo d'origine conservée"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article><article class="card" data-id="MG-B2-drole/take-1"><div class="m"><video src="results/B/MG-B2-drole/take-1/output.mp4" muted loop playsinline controls preload="metadata"></video><span class="tag">▶ VIDÉO</span></div>
+<h3>MG-B2-drole · take-1</h3>
+<p class="meta">drole — Magi-2 (1080p) avec votre vidéo et la photo du visage<br>fal · sand-ai/magi-2/reference-to-video · 1631 s de génération · estimé $0.50</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;The reference video is a real smartphone clip of the cat shown in the reference image. Reproduce the reference video exactly (same cat, same kitchen, same lighting, same framing, same handheld phone camera movement), except: the cat stops, stands up on its hind legs, looks at the camera and waves one front paw as if saying hello, then walks away as if nothing happened. It must look like real, unedited smartphone footage.&quot;,
+  &quot;reference_video_urls&quot;: [
+    &quot;@VID_5S_480&quot;
+  ],
+  &quot;reference_image_urls&quot;: [
+    &quot;@REF_FACE_CROP&quot;
+  ],
+  &quot;duration&quot;: 5,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;generate_audio&quot;: false
+}</pre></details>
+<div class="score" data-key="MG-B2-drole/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Vidéo d'origine conservée <select data-c="Vidéo d'origine conservée"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article><article class="card" data-id="MG-B3-saut/take-1"><div class="m"><video src="results/B/MG-B3-saut/take-1/output.mp4" muted loop playsinline controls preload="metadata"></video><span class="tag">▶ VIDÉO</span></div>
+<h3>MG-B3-saut · take-1</h3>
+<p class="meta">saut — Magi-2 (1080p) avec votre vidéo et la photo du visage<br>fal · sand-ai/magi-2/reference-to-video · 1108 s de génération · estimé $0.50</p>
+<details><summary>Prompt et paramètres</summary><pre>{
+  &quot;prompt&quot;: &quot;The reference video is a real smartphone clip of the cat shown in the reference image. Reproduce the reference video exactly (same cat, same kitchen, same lighting, same framing, same handheld phone camera movement), except: the cat suddenly leaps spectacularly onto the wooden side table in one big acrobatic jump and lands gracefully. It must look like real, unedited smartphone footage.&quot;,
+  &quot;reference_video_urls&quot;: [
+    &quot;@VID_5S_480&quot;
+  ],
+  &quot;reference_image_urls&quot;: [
+    &quot;@REF_FACE_CROP&quot;
+  ],
+  &quot;duration&quot;: 5,
+  &quot;aspect_ratio&quot;: &quot;9:16&quot;,
+  &quot;generate_audio&quot;: false
+}</pre></details>
+<div class="score" data-key="MG-B3-saut/take-1"><label>Fidélité <select data-c="Fidélité"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Vidéo d'origine conservée <select data-c="Vidéo d'origine conservée"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Réalisme <select data-c="Réalisme"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label>Crédibilité de l'action <select data-c="Crédibilité de l'action"><option></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><textarea placeholder="Défauts, remarques…"></textarea></div>
+<label><input type="checkbox" class="pick"> comparer</label></article></div>
+<div id="bar"><span id="n">0 sélectionné(s)</span><button id="go">Comparer côte à côte</button><button id="exp">Exporter les notes</button></div>
+<div id="cmp"><div class="row" id="row"></div><div class="ctl"><button id="pp">▶ / ❚❚</button><input type="range" id="pos" min="0" max="1000" value="0"><select id="sp"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option></select><button id="close">Fermer</button></div></div>
+<script>
+const KEY="mpm-bench-notes";const notes=JSON.parse(localStorage.getItem(KEY)||"{}");
+document.querySelectorAll(".score").forEach(s=>{const k=s.dataset.key,n=notes[k]||{};s.querySelectorAll("select").forEach(x=>{x.value=n[x.dataset.c]||"";x.onchange=save});const t=s.querySelector("textarea");t.value=n.note||"";t.oninput=save;
+function save(){notes[k]={...Object.fromEntries([...s.querySelectorAll("select")].map(x=>[x.dataset.c,x.value])),note:t.value};localStorage.setItem(KEY,JSON.stringify(notes))}});
+const picks=()=>[...document.querySelectorAll(".pick:checked")].map(c=>c.closest(".card"));
+document.addEventListener("change",e=>{if(e.target.classList.contains("pick"))document.getElementById("n").textContent=picks().length+" sélectionné(s)"});
+document.getElementById("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(notes,null,2)],{type:"application/json"}));a.download="notes-benchmark.json";a.click()};
+let vids=[],master=null;
+document.getElementById("go").onclick=()=>{const row=document.getElementById("row");row.innerHTML="";picks().forEach(c=>{const d=document.createElement("div");const m=c.querySelector(".m").firstElementChild.cloneNode();d.append(m);d.insertAdjacentHTML("beforeend","<p>"+c.querySelector("h3").textContent+"</p>");row.append(d)});
+vids=[...row.querySelectorAll("video")];master=vids[0]||null;vids.forEach(v=>{v.loop=true;v.muted=true});document.getElementById("cmp").style.display="flex"};
+document.getElementById("pp").onclick=()=>{if(!master)return;const play=master.paused;vids.forEach(v=>{v.currentTime=master.currentTime;play?v.play():v.pause()})};
+document.getElementById("sp").onchange=e=>vids.forEach(v=>v.playbackRate=+e.target.value);
+document.getElementById("pos").oninput=e=>{if(!master)return;const t=master.duration*e.target.value/1000;vids.forEach(v=>v.currentTime=Math.min(t,v.duration||t))};
+setInterval(()=>{if(master&&!master.paused){vids.forEach(v=>{if(v!==master&&Math.abs(v.currentTime-master.currentTime)>0.15)v.currentTime=master.currentTime});document.getElementById("pos").value=1000*master.currentTime/(master.duration||1)}},200);
+document.getElementById("close").onclick=()=>{vids.forEach(v=>v.pause());document.getElementById("cmp").style.display="none"};
+</script></body></html>

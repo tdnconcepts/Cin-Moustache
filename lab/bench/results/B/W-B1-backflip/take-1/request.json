@@ -1,0 +1,16 @@
+{
+  "endpoint": "alibaba/wan-3.0/reference-to-video",
+  "input": {
+    "prompt": "Video 1 is a real smartphone clip of the cat in Image 1. Reproduce Video 1 exactly (same cat, kitchen, lighting, framing, handheld camera), except: the cat crouches, jumps and does a full backflip in the air, then lands perfectly on its four paws and keeps walking.",
+    "reference_video_urls": [
+      "@VID_5S_480"
+    ],
+    "reference_image_urls": [
+      "@REF_FACE"
+    ],
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "9:16",
+    "audio": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "test": "A-P2-ski",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "fal-ai/bytedance/seedream/v4.5/edit",
+  "jobId": "01a26560-846e-7bd0-bdd2-fdc8011f40b9",
+  "seconds": 41,
+  "costUsdEstimate": 0.04,
+  "output": "output.jpg"
+}

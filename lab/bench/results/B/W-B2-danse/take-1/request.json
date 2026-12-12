@@ -1,0 +1,16 @@
+{
+  "endpoint": "alibaba/wan-3.0/reference-to-video",
+  "input": {
+    "prompt": "Video 1 is a real smartphone clip of the cat in Image 1. Reproduce Video 1 exactly (same cat, kitchen, lighting, framing, handheld camera), except: the cat stands up on its hind legs and dances for a few seconds, swaying and moving its front paws to a rhythm, then drops back on four paws.",
+    "reference_video_urls": [
+      "@VID_5S_480"
+    ],
+    "reference_image_urls": [
+      "@REF_FACE"
+    ],
+    "duration": 5,
+    "resolution": "480p",
+    "aspect_ratio": "9:16",
+    "audio": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "test": "B-E3-saut",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "alibaba/wan-3.0/reference-to-video",
+  "jobId": "01a26562-a17d-71d0-a41d-d6ec44e65f75",
+  "seconds": 184,
+  "costUsdEstimate": 0.5,
+  "output": "output.mp4"
+}

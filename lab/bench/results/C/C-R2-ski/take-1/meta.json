@@ -1,0 +1,12 @@
+{
+  "test": "C-R2-ski",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "fal-ai/recast-pro",
+  "jobId": "01a26579-3a62-70a2-9082-c6b23c4982e0",
+  "seconds": 7,
+  "costUsdEstimate": 0.6,
+  "charged": "probable (vérifier le tableau de bord fal)",
+  "output": null,
+  "error": "fal : échec 422 [{\"type\":\"value_error\",\"loc\":[\"body\",\"prompt\"],\"msg\":\"Value error, The prompt names some reference images but not @Image2. Name every photo, or none.\",\"input\":\"Replace the ginger cat with @Image1. The cat is exactly the cat from the reference photos: a Somali-type long-haired cat with a ticked ruddy-brown coat, darker dorsal stripe, large tufted ears, green-yellow eyes, white chin and chest, and a very bushy tail with a dark tip. Keep the same face, fur texture, colours, markings and proportions. It stays a real cat with natural anatomy and four paws.\",\"ctx\":{\"error\":\"The prompt names some ref"
+}

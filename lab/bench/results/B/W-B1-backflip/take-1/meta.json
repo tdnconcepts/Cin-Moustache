@@ -1,0 +1,10 @@
+{
+  "test": "W-B1-backflip",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "alibaba/wan-3.0/reference-to-video",
+  "jobId": "01a26588-fc38-7da3-a5d4-aae0283d851b",
+  "seconds": 291,
+  "costUsdEstimate": 0.5,
+  "output": "output.mp4"
+}

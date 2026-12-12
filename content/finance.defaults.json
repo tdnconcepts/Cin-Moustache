@@ -1,0 +1,22 @@
+{
+  "_comment": "Hypothèses financières par défaut du centre de contrôle (modifiables dans Finances). Sources et dates dans 'sources'.",
+  "eurPerUsd": 0.926,
+  "priceEurTtc": null,
+  "vatRate": 0.2,
+  "stripe": { "percent": 0.015, "fixedEur": 0.25 },
+  "previewConversion": 0.15,
+  "previewImages": 1,
+  "previewAttempts": 1.3,
+  "attempts": { "image": 1.5, "video": 1.4 },
+  "refundRate": 0.03,
+  "perOrderEur": { "assembly": 0.01, "storage": 0.01, "delivery": 0.005, "email": 0.001 },
+  "monthly": { "hostingEur": 25, "toolsEur": 0, "ordersPerMonth": 100 },
+  "defaultModels": { "image": "nano-banana-2.1", "video": "kling-2.5", "videoResolution": "1080p" },
+  "sources": {
+    "stripe": "1,5 % + 0,25 € par carte standard de l'EEE ; Apple Pay / Google Pay au tarif de la carte (https://www.stripe.com/fr/pricing/ ; https://www.wizishop.fr/blog/calcul-frais-stripe, relevé le 2026-11-17). À vérifier sur le compte Stripe.",
+    "vat": "TVA française au taux normal de 20 % sur un contenu numérique vendu à un particulier en France ; autres pays de l'UE : taux du pays du client (guichet OSS). À valider avec un comptable.",
+    "eurPerUsd": "1 EUR ≈ 1,08 USD début décembre 2026 (https://www.poundsterlinglive.com/data/currencies/eur-pairs/EURUSD-exchange-rate)",
+    "models": "Voir content/models.catalog.json (prix API relevés le 2026-12-08)",
+    "hosting": "Estimation provisoire (serveur + stockage), à remplacer par le devis réel"
+  }
+}

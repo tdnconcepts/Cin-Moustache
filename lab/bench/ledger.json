@@ -1,0 +1,315 @@
+[
+  {
+    "id": "A-P2-ski",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/bytedance/seedream/v4.5/edit",
+    "costUsd": 0.04,
+    "at": "2026-12-11T13:52:32.913Z",
+    "status": "done"
+  },
+  {
+    "id": "A-P1-ski",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/nano-banana-pro/edit",
+    "costUsd": 0.15,
+    "at": "2026-12-11T13:53:22.559Z",
+    "status": "done"
+  },
+  {
+    "id": "A-P3-surf",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/nano-banana-2/edit",
+    "costUsd": 0.08,
+    "at": "2026-12-11T13:53:46.900Z",
+    "status": "done"
+  },
+  {
+    "id": "B-E1-backflip",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/kling-video/o3/standard/video-to-video/edit",
+    "costUsd": 0,
+    "at": "2026-12-11T13:54:14.316Z",
+    "status": "rejected_422_input",
+    "note": "Refusé à la validation (Failed to load video) : data URI vidéo non accepté par Kling ; non facturé en principe"
+  },
+  {
+    "id": "B-PREMIUM-backflip",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/kling-video/o3/pro/video-to-video/edit",
+    "costUsd": 0,
+    "at": "2026-12-11T13:54:33.102Z",
+    "status": "rejected_422_input",
+    "note": "Refusé à la validation (Failed to load video) : data URI vidéo non accepté par Kling ; non facturé en principe"
+  },
+  {
+    "id": "B-E3-saut",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "alibaba/wan-3.0/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T13:54:51.498Z",
+    "status": "done"
+  },
+  {
+    "id": "B-E4-drole",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "alibaba/happy-wan/edit-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T13:57:55.857Z",
+    "status": "done"
+  },
+  {
+    "id": "B-E5-danse",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "blackforestlabs/flux-3.1/reference-to-video",
+    "costUsd": 0.65,
+    "at": "2026-12-11T14:02:30.841Z",
+    "status": "done"
+  },
+  {
+    "id": "B-E6-backflip",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "xai/grok-imagine-video/edit-video",
+    "costUsd": 0.3,
+    "at": "2026-12-11T14:04:04.959Z",
+    "status": "done"
+  },
+  {
+    "id": "B-F1-danse",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "bytedance/seedance-2.0/mini/image-to-video",
+    "costUsd": 0.36,
+    "at": "2026-12-11T14:05:00.970Z",
+    "status": "done"
+  },
+  {
+    "id": "B-E2-danse",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/kling-video/o1/standard/video-to-video/edit",
+    "costUsd": 0,
+    "at": "2026-12-11T14:07:11.417Z",
+    "status": "rejected_422_input",
+    "note": "Refusé à la validation (Failed to load video) : data URI vidéo non accepté par Kling ; non facturé en principe"
+  },
+  {
+    "id": "A-I1-ski",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/kling-video/v3/standard/image-to-video",
+    "costUsd": 0.42,
+    "at": "2026-12-11T14:07:29.732Z",
+    "status": "done"
+  },
+  {
+    "id": "A-R2-ski",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/kling-video/o3/standard/reference-to-video",
+    "costUsd": 0.42,
+    "at": "2026-12-11T14:09:14.183Z",
+    "status": "done"
+  },
+  {
+    "id": "A-PREMIUM-surf",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/kling-video/o3/pro/reference-to-video",
+    "costUsd": 0.56,
+    "at": "2026-12-11T14:11:00.118Z",
+    "status": "done"
+  },
+  {
+    "id": "A-I2-surf",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "bytedance/seedance-2.0/mini/image-to-video",
+    "costUsd": 0.36,
+    "at": "2026-12-11T14:13:26.709Z",
+    "status": "done"
+  },
+  {
+    "id": "A-R1-danse",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/vidu/q2/reference-to-video",
+    "costUsd": 0.3,
+    "at": "2026-12-11T14:15:21.363Z",
+    "status": "done"
+  },
+  {
+    "id": "C-R1-ski",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/wan/v2.2-14b/animate/replace",
+    "costUsd": 0.3,
+    "at": "2026-12-11T14:16:49.200Z",
+    "status": "done"
+  },
+  {
+    "id": "C-R2-ski",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "fal-ai/recast-pro",
+    "costUsd": 0,
+    "at": "2026-12-11T14:19:32.307Z",
+    "status": "rejected_422_input",
+    "note": "Prompt refusé : chaque image de référence doit être nommée (@Image2) ; non facturé en principe"
+  },
+  {
+    "id": "B-E1-backflip",
+    "take": 2,
+    "provider": "fal",
+    "endpoint": "fal-ai/kling-video/o3/standard/video-to-video/edit",
+    "costUsd": 0,
+    "at": "2026-12-11T14:21:21.335Z",
+    "status": "rejected_422_input",
+    "note": "Encore Failed to load video, même avec le stockage fal : cause différente, à analyser ; non facturé en principe"
+  },
+  {
+    "id": "B-PREMIUM-backflip",
+    "take": 2,
+    "provider": "fal",
+    "endpoint": "fal-ai/kling-video/o3/pro/video-to-video/edit",
+    "costUsd": 0,
+    "at": "2026-12-11T14:21:46.514Z",
+    "status": "rejected_422_input",
+    "note": "Encore Failed to load video, même avec le stockage fal : cause différente, à analyser ; non facturé en principe"
+  },
+  {
+    "id": "B-E2-danse",
+    "take": 2,
+    "provider": "fal",
+    "endpoint": "fal-ai/kling-video/o1/standard/video-to-video/edit",
+    "costUsd": 0,
+    "at": "2026-12-11T14:22:05.537Z",
+    "status": "rejected_422_input",
+    "note": "Encore Failed to load video, même avec le stockage fal : cause différente, à analyser ; non facturé en principe"
+  },
+  {
+    "id": "C-R2-ski",
+    "take": 2,
+    "provider": "fal",
+    "endpoint": "fal-ai/recast-pro",
+    "costUsd": 0.6,
+    "at": "2026-12-11T14:22:25.068Z",
+    "status": "done"
+  },
+  {
+    "id": "W-B1-backflip",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "alibaba/wan-3.0/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T14:36:45.287Z",
+    "status": "done"
+  },
+  {
+    "id": "M-B1-backflip",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "sand-ai/magi-2/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T14:41:38.699Z",
+    "status": "done"
+  },
+  {
+    "id": "W-B2-danse",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "alibaba/wan-3.0/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T14:55:08.981Z",
+    "status": "done"
+  },
+  {
+    "id": "W-B3-drole",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "alibaba/wan-3.0/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T14:58:04.581Z",
+    "status": "done"
+  },
+  {
+    "id": "W-A1-ski",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "alibaba/wan-3.0/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T15:00:57.933Z",
+    "status": "done"
+  },
+  {
+    "id": "M-A1-ski",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "sand-ai/magi-2/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T15:03:35.746Z",
+    "status": "failed_after_submit"
+  },
+  {
+    "id": "MG-A1-ski",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "sand-ai/magi-2/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T15:18:49.099Z",
+    "status": "failed_after_submit"
+  },
+  {
+    "id": "MG-B1-danse",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "sand-ai/magi-2/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T15:36:24.967Z",
+    "status": "failed_after_submit"
+  },
+  {
+    "id": "MG-B2-drole",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "sand-ai/magi-2/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T15:39:34.701Z",
+    "status": "done"
+  },
+  {
+    "id": "MG-B3-saut",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "sand-ai/magi-2/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T16:06:48.093Z",
+    "status": "done"
+  },
+  {
+    "id": "MG-A2-surf",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "sand-ai/magi-2/reference-to-video",
+    "costUsd": 0.5,
+    "at": "2026-12-11T16:25:16.442Z",
+    "status": "done"
+  },
+  {
+    "id": "MG-A3-ski-10s",
+    "take": 1,
+    "provider": "fal",
+    "endpoint": "sand-ai/magi-2/reference-to-video",
+    "costUsd": 1,
+    "at": "2026-12-11T16:38:15.135Z",
+    "status": "done"
+  }
+]

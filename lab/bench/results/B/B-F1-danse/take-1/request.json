@@ -1,0 +1,11 @@
+{
+  "endpoint": "bytedance/seedance-2.0/mini/image-to-video",
+  "input": {
+    "prompt": "Handheld smartphone video filmed at home, same kitchen, same light. the cat stands up on its hind legs and dances for a few seconds, swaying and moving its front paws to a rhythm, then drops back on four paws. Photorealistic, natural fur detail, smooth natural motion, no text, no watermark.",
+    "image_url": "@VID_FIRST_FRAME_480",
+    "resolution": "480p",
+    "duration": "5",
+    "aspect_ratio": "9:16",
+    "generate_audio": false
+  }
+}

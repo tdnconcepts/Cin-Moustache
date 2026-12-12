@@ -1,0 +1,66 @@
+{
+  "id": "R0001",
+  "createdAt": "2026-12-08T12:46:28.484Z",
+  "status": "done",
+  "recipe": "ski",
+  "shot": "s2",
+  "shotName": null,
+  "method": "A",
+  "step": "image",
+  "model": "nano-banana-2.1",
+  "modelLabel": "Google Nano Banana 2.1 (Magnific)",
+  "platform": "magnific-ui",
+  "reference": "chat-roux-01",
+  "inputs": [
+    {
+      "type": "reference",
+      "id": "chat-roux-01",
+      "photos": [
+        "photo-01.png"
+      ]
+    }
+  ],
+  "prompt": "(non enregistré : visuel d'illustration du site, généré avant la création du labo)",
+  "negative": null,
+  "params": {
+    "resolution": "1K",
+    "aspect": "9:16",
+    "count": 1,
+    "mode": "relax"
+  },
+  "credits": {
+    "shown": 0,
+    "note": "« Credit-free » affiché"
+  },
+  "timing": {
+    "submittedAt": null,
+    "finishedAt": null,
+    "elapsedSeconds": null,
+    "waitedSeconds": null
+  },
+  "theoreticalCost": {
+    "usd": 0.08,
+    "eur": 0.0741,
+    "basis": "1 image × 0.08 $",
+    "sources": [
+      "https://fal.ai/learn/tools/nano-banana-vs-seedream",
+      "https://prodia.com/pricing"
+    ]
+  },
+  "outputs": [
+    {
+      "file": "output-1.png",
+      "kind": "image",
+      "width": 768,
+      "height": 1376,
+      "duration": null,
+      "source": "assets\\examples-src\\roi-des-pistes.png"
+    }
+  ],
+  "evaluations": [],
+  "notes": [
+    "Référence : chat-roux-01 (photo-01). Temps de génération non mesuré.",
+    "Baseline : visuel du site ; prompt, négatif et temps non enregistrés. Plan rattaché par ressemblance."
+  ],
+  "baseline": true
+}

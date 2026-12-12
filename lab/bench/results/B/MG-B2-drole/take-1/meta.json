@@ -1,0 +1,10 @@
+{
+  "test": "MG-B2-drole",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "sand-ai/magi-2/reference-to-video",
+  "jobId": "01a265c2-7f8e-7d72-a36e-3e2fe320f98b",
+  "seconds": 1631,
+  "costUsdEstimate": 0.5,
+  "output": "output.mp4"
+}

@@ -1,0 +1,10 @@
+{
+  "test": "B-E4-drole",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "alibaba/happy-wan/edit-video",
+  "jobId": "01a26565-71a4-78e0-9062-d12f278bebef",
+  "seconds": 275,
+  "costUsdEstimate": 0.5,
+  "output": "output.mp4"
+}

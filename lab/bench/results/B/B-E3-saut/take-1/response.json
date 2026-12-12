@@ -1,0 +1,16 @@
+{
+  "video": {
+    "url": "https://v3b.fal.media/files/b/0ab60022/0ctjH9mcTWxa2Ma6Gh0b6_AsW543Ge.mp4",
+    "content_type": "video/mp4",
+    "file_name": "0ctjH9mcTWxa2Ma6Gh0b6_AsW543Ge.mp4",
+    "file_size": 3748521,
+    "width": 480,
+    "height": 854,
+    "fps": 30,
+    "duration": 5,
+    "num_frames": 150
+  },
+  "seed": 307004051,
+  "duration": 5,
+  "actual_prompt": null
+}

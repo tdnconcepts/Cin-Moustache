@@ -1,0 +1,10 @@
+{
+  "test": "A-I1-ski",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "fal-ai/kling-video/v3/standard/image-to-video",
+  "jobId": "01a2656e-3208-79d3-84d5-2e197c6b450c",
+  "seconds": 104,
+  "costUsdEstimate": 0.42,
+  "output": "output.mp4"
+}

@@ -1,0 +1,16 @@
+{
+  "video": {
+    "url": "https://v3b.fal.media/files/b/0ab6019d/ITOc_sj5WhIA1RtS3FZn__jGvawrAZ.mp4",
+    "content_type": "video/mp4",
+    "file_name": "ITOc_sj5WhIA1RtS3FZn__jGvawrAZ.mp4",
+    "file_size": 3394357,
+    "width": 480,
+    "height": 854,
+    "fps": 30,
+    "duration": 5,
+    "num_frames": 150
+  },
+  "seed": 798101918,
+  "duration": 5,
+  "actual_prompt": null
+}

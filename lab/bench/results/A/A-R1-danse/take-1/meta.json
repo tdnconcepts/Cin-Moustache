@@ -1,0 +1,10 @@
+{
+  "test": "A-R1-danse",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "fal-ai/vidu/q2/reference-to-video",
+  "jobId": "01a26575-6467-7a21-b49a-c45735fa5d8d",
+  "seconds": 88,
+  "costUsdEstimate": 0.3,
+  "output": "output.mp4"
+}

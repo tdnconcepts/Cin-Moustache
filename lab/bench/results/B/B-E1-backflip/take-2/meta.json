@@ -1,0 +1,12 @@
+{
+  "test": "B-E1-backflip",
+  "take": 2,
+  "provider": "fal",
+  "endpoint": "fal-ai/kling-video/o3/standard/video-to-video/edit",
+  "jobId": "01a2657a-e2f2-7c62-bbe1-6e453220bcd1",
+  "seconds": 23,
+  "costUsdEstimate": 0.63,
+  "charged": "probable (vérifier le tableau de bord fal)",
+  "output": null,
+  "error": "fal : échec 422 [{\"loc\":[\"body\"],\"msg\":\"Failed to load video.\",\"type\":\"input_value_error\",\"url\":\"https://docs.fal.ai/errors#input_value_error\",\"input\":{\"prompt\":\"@Video1: Keep this exact video: the same cat, the same kitchen, the same objects, the same lighting, the same framing and the same handheld phone camera movement. Only change what the cat does. It must look like real, unedited smartphone footage filmed at home, not a cinematic or generated scene. Change: the cat crouches, jumps and does a full backflip in the air, then lands perfectly on its four paws and keeps walking. The cat looks exactly like @Im"
+}

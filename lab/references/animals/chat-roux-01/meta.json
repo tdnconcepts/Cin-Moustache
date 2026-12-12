@@ -1,0 +1,10 @@
+{
+  "id": "chat-roux-01",
+  "name": "Caramel",
+  "species": "cat",
+  "description": "young ginger tabby cat, orange coat with darker orange stripes, white chest, white muzzle and white front paws, amber eyes, pink nose, slim build, medium-length tail",
+  "photos": ["photo-01.png"],
+  "origin": "Image générée (Nano Banana 2.1, Magnific) pour les visuels du site — pas un vrai animal ni la photo d'un client.",
+  "difficulty": "facile : chat roux tigré, le type d'animal le plus représenté dans les données des modèles",
+  "notes": "Une seule photo. Pour mesurer la fidélité, il faut des références plus difficiles : voir docs/LAB.md, « Reference set »."
+}

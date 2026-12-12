@@ -1,0 +1,10 @@
+{
+  "test": "B-E5-danse",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "blackforestlabs/flux-3.1/reference-to-video",
+  "jobId": "01a26569-a3e5-78b1-9962-295c36ee9ecd",
+  "seconds": 94,
+  "costUsdEstimate": 0.65,
+  "output": "output.mp4"
+}

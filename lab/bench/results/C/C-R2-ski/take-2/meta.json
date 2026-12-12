@@ -1,0 +1,10 @@
+{
+  "test": "C-R2-ski",
+  "take": 2,
+  "provider": "fal",
+  "endpoint": "fal-ai/recast-pro",
+  "jobId": "01a2657b-db7d-7483-ab85-ded95b4650fb",
+  "seconds": 494,
+  "costUsdEstimate": 0.6,
+  "output": "output.mp4"
+}

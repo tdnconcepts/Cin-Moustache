@@ -1,0 +1,10 @@
+{
+  "test": "MG-A2-surf",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "sand-ai/magi-2/reference-to-video",
+  "jobId": "01a265ec-564a-7551-bdb6-2e5fbf767487",
+  "seconds": 779,
+  "costUsdEstimate": 0.5,
+  "output": "output.mp4"
+}

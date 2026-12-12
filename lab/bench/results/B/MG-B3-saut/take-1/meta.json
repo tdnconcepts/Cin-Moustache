@@ -1,0 +1,10 @@
+{
+  "test": "MG-B3-saut",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "sand-ai/magi-2/reference-to-video",
+  "jobId": "01a265db-6bfe-7661-b537-cfa63c0fcc2a",
+  "seconds": 1108,
+  "costUsdEstimate": 0.5,
+  "output": "output.mp4"
+}

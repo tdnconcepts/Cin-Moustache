@@ -1,0 +1,578 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Icon } from "../Icon";
+import { useI18n } from "../I18nProvider";
+import { FlowShell } from "./FlowShell";
+import { api, ApiError, DRAFT_KEY } from "@/lib/api";
+import { isCompatible } from "@/lib/catalog";
+import { LIMITS, SPECIES, type AnimalView, type CatalogView, type OrderView, type Species, type TemplateView } from "@/lib/types";
+
+type OrderResponse = { order: OrderView; token?: string };
+
+/**
+ * Étapes 1 et 2 du parcours : les animaux et leurs photos, puis le choix de l'aventure.
+ * La commande (brouillon) n'est créée côté serveur qu'à la première action réelle, et son jeton
+ * est gardé dans le navigateur pour pouvoir reprendre après un rechargement.
+ */
+export function CreateWizard() {
+  const { t, list } = useI18n();
+  const router = useRouter();
+  const [ready, setReady] = useState(false);
+  const [step, setStep] = useState<1 | 2>(1);
+  const [order, setOrder] = useState<OrderView | null>(null);
+  const [catalog, setCatalog] = useState<CatalogView | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [prompt, setPrompt] = useState("");
+  const [category, setCategory] = useState("all");
+  const [uploading, setUploading] = useState<Record<number, number>>({});
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const tokenRef = useRef<string | null>(null);
+  const creating = useRef<Promise<string> | null>(null);
+  // File d'attente : les actions partent une par une, pour que l'écran reflète toujours le dernier état du serveur.
+  const queue = useRef<Promise<void>>(Promise.resolve());
+
+  const fail = useCallback((e: unknown) => setError(t(`errors.${e instanceof ApiError ? e.code : "unexpected"}`)), [t]);
+
+  // Chargement initial : catalogue + reprise éventuelle d'un brouillon.
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      // Aventure éventuellement choisie depuis la page d'accueil (?aventure=...).
+      const wanted = new URLSearchParams(window.location.search).get("aventure");
+      const cat = api<{ catalog: CatalogView }>("/api/catalog")
+        .then((r) => {
+          if (!alive) return;
+          setCatalog(r.catalog);
+          const tpl = r.catalog.templates.find((x) => x.slug === wanted);
+          if (tpl) setSelected((current) => current ?? tpl.id);
+        })
+        .catch(fail);
+      const saved = localStorage.getItem(DRAFT_KEY);
+      if (saved) {
+        try {
+          const r = await api<OrderResponse>(`/api/orders/${saved}`);
+          if (r.order.status === "draft") {
+            tokenRef.current = saved;
+            if (alive) {
+              setOrder(r.order);
+              setSelected(r.order.template?.id ?? null);
+              setPrompt(r.order.customPrompt ?? "");
+            }
+          } else localStorage.removeItem(DRAFT_KEY);
+        } catch {
+          localStorage.removeItem(DRAFT_KEY);
+        }
+      }
+      await cat;
+      if (alive) setReady(true);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [fail]);
+
+  const ensureToken = useCallback(async (): Promise<string> => {
+    if (tokenRef.current) return tokenRef.current;
+    creating.current ??= api<OrderResponse>("/api/orders", { method: "POST", body: { locale: "fr" } }).then((r) => {
+      tokenRef.current = r.token!;
+      localStorage.setItem(DRAFT_KEY, r.token!);
+      setOrder(r.order);
+      return r.token!;
+    });
+    try {
+      return await creating.current;
+    } finally {
+      creating.current = null;
+    }
+  }, []);
+
+  /** Exécute une action sur la commande et rafraîchit l'état. `animalId` "local" = premier animal pas encore créé. */
+  const act = useCallback(
+    (fn: (base: string, firstAnimalId: string) => Promise<OrderResponse>): Promise<void> => {
+      const job = queue.current.then(async () => {
+        setError(null);
+        try {
+          const token = await ensureToken();
+          const base = `/api/orders/${token}`;
+          const current = (await api<OrderResponse>(base)).order;
+          const r = await fn(base, current.animals[0]?.id ?? "");
+          setOrder(r.order);
+        } catch (e) {
+          fail(e);
+        }
+      });
+      queue.current = job;
+      return job;
+    },
+    [ensureToken, fail]
+  );
+
+  const animals: AnimalView[] = order?.animals ?? [{ id: "local", name: "", species: "cat", photos: [] }];
+  const resolveId = (id: string, first: string) => (id === "local" ? first : id);
+
+  const addFiles = async (animalId: string, index: number, files: FileList | File[]) => {
+    const images = Array.from(files).filter((f) => f.type.startsWith("image/") || /\.(heic|heif)$/i.test(f.name));
+    if (images.length === 0) return;
+    const animal = animals.find((a) => a.id === animalId);
+    const room = LIMITS.maxPhotosPerAnimal - (animal?.photos.length ?? 0);
+    if (images.length > room) setError(t("errors.too_many_photos"));
+    const batch = images.slice(0, Math.max(0, room));
+    setUploading((u) => ({ ...u, [index]: (u[index] ?? 0) + batch.length }));
+    for (const file of batch) {
+      if (file.size > LIMITS.maxPhotoBytes) {
+        setError(t("errors.photo_too_large"));
+      } else {
+        await act((base, first) => {
+          const form = new FormData();
+          form.append("file", file);
+          return api<OrderResponse>(`${base}/animals/${resolveId(animalId, first)}/photos`, { form });
+        });
+      }
+      setUploading((u) => ({ ...u, [index]: Math.max(0, (u[index] ?? 1) - 1) }));
+    }
+  };
+
+  const busyUploading = Object.values(uploading).some((n) => n > 0);
+  const allHavePhotos = animals.every((a) => a.photos.length > 0);
+  const names = animals.map((a) => a.name.trim()).filter(Boolean);
+  const namesText = names.length ? new Intl.ListFormat("fr", { type: "conjunction" }).format(names) : "";
+
+  const templates = catalog?.templates ?? [];
+  const compatible = templates.filter((tpl) => isCompatible(tpl, animals));
+  const hiddenCount = templates.length - compatible.length;
+  const visible = compatible.filter((tpl) => category === "all" || tpl.category === category);
+  const chosen = compatible.find((tpl) => tpl.id === selected) ?? null;
+  const promptOk = !chosen?.custom || prompt.trim().length >= 10;
+
+  // Quand l'aventure sur mesure est choisie, on amène le champ de description sous les yeux.
+  const customChosen = step === 2 && Boolean(chosen?.custom);
+  useEffect(() => {
+    if (customChosen) document.getElementById("custom-prompt")?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [customChosen]);
+
+  const submit = async () => {
+    if (!chosen || !tokenRef.current) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      const base = `/api/orders/${tokenRef.current}`;
+      await api(`${base}/adventure`, { method: "PUT", body: { templateId: chosen.id, customPrompt: prompt } });
+      await api(`${base}/preview`, { method: "POST" });
+      const token = tokenRef.current;
+      localStorage.removeItem(DRAFT_KEY);
+      router.push(`/commande/${token}`);
+    } catch (e) {
+      fail(e);
+      setSubmitting(false);
+    }
+  };
+
+  const goStep = (n: 1 | 2) => {
+    setError(null);
+    setStep(n);
+    window.scrollTo({ top: 0 });
+  };
+
+  if (!ready) {
+    return (
+      <FlowShell step={1}>
+        <p className="container-page py-20 text-center text-lg font-semibold text-ink-soft" role="status">
+          {t("common.loading")}
+        </p>
+      </FlowShell>
+    );
+  }
+
+  const errorBox = error && (
+    <p role="alert" className="mx-auto mb-5 flex max-w-3xl items-start gap-2 rounded-2xl bg-[#fbe4e1] px-4 py-3 font-semibold text-danger">
+      <Icon name="alert" size={20} className="mt-0.5 flex-none" /> {error}
+    </p>
+  );
+
+  // ───────────────────────── Étape 1 : les animaux ─────────────────────────
+  if (step === 1) {
+    const tips = { good: list<string[]>("create.tips.good"), bad: list<string[]>("create.tips.bad") };
+    return (
+      <FlowShell
+        step={1}
+        footer={
+          <>
+            <p className="hidden text-[0.95rem] text-ink-soft sm:block">{allHavePhotos ? t("create.animals.privacy") : t("create.animals.needPhoto")}</p>
+            <button type="button" className="btn btn-primary w-full sm:w-auto" disabled={!allHavePhotos || busyUploading} onClick={() => goStep(2)}>
+              {busyUploading ? t("create.animals.uploading") : t("common.continue")} <Icon name="arrow" />
+            </button>
+          </>
+        }
+      >
+        <div className="container-page pt-8 md:pt-12">
+          <div className="mx-auto max-w-3xl">
+            <h1 className="text-[2.1rem] font-semibold md:text-[2.8rem]">{t("create.animals.title")}</h1>
+            <p className="mt-3 text-[1.1rem] text-ink-soft">{t("create.animals.lead")}</p>
+          </div>
+
+          <div className="mx-auto mt-8 grid max-w-5xl gap-6 lg:grid-cols-[1fr_18rem] lg:items-start">
+            <div className="space-y-5">
+              {errorBox}
+              {animals.map((animal, index) => (
+                <AnimalCard
+                  key={index === 0 ? "first" : animal.id}
+                  animal={animal}
+                  index={index}
+                  canRemove={animals.length > 1}
+                  uploading={uploading[index] ?? 0}
+                  onFiles={(files) => addFiles(animal.id, index, files)}
+                  onName={(name) => act((base, first) => api(`${base}/animals/${resolveId(animal.id, first)}`, { method: "PATCH", body: { name } }))}
+                  onSpecies={(species) => act((base, first) => api(`${base}/animals/${resolveId(animal.id, first)}`, { method: "PATCH", body: { species } }))}
+                  onRemovePhoto={(photoId) => act((base) => api(`${base}/photos/${photoId}`, { method: "DELETE" }))}
+                  onRemove={() => act((base) => api(`${base}/animals/${animal.id}`, { method: "DELETE" }))}
+                />
+              ))}
+              {animals.length < LIMITS.maxAnimals && (
+                <button
+                  type="button"
+                  onClick={() => act((base) => api(`${base}/animals`, { method: "POST", body: { species: "cat" } }))}
+                  className="flex min-h-16 w-full items-center justify-center gap-3 rounded-[1.75rem] border-2 border-dashed border-ink/25 px-5 py-4 text-left font-bold transition-colors hover:border-ink hover:bg-paper"
+                >
+                  <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-lavender-soft text-lavender-deep">
+                    <Icon name="plus" />
+                  </span>
+                  <span>
+                    {t("create.animals.addAnimal")}
+                    <span className="block text-sm font-medium text-ink-soft">{t("create.animals.addAnimalHint")}</span>
+                  </span>
+                </button>
+              )}
+              <p className="flex items-center gap-2 text-[0.95rem] text-ink-soft">
+                <Icon name="lock" size={18} /> {t("create.animals.privacy")}
+              </p>
+            </div>
+
+            <aside className="rounded-[1.75rem] bg-lavender-soft p-6 lg:sticky lg:top-6">
+              <h2 className="text-[1.35rem] font-semibold">{t("create.tips.title")}</h2>
+              <p className="mt-4 text-sm font-bold uppercase tracking-[0.12em] text-success">{t("create.tips.goodLabel")}</p>
+              <ul className="mt-2 space-y-2">
+                {tips.good.map((x) => (
+                  <li key={x} className="flex items-start gap-2 text-[0.98rem]">
+                    <Icon name="check" size={18} className="mt-1 flex-none text-success" /> {x}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm font-bold uppercase tracking-[0.12em] text-danger">{t("create.tips.badLabel")}</p>
+              <ul className="mt-2 space-y-2">
+                {tips.bad.map((x) => (
+                  <li key={x} className="flex items-start gap-2 text-[0.98rem]">
+                    <Icon name="x" size={18} className="mt-1 flex-none text-danger" /> {x}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-[0.95rem] font-semibold">{t("create.tips.ideal")}</p>
+            </aside>
+          </div>
+        </div>
+      </FlowShell>
+    );
+  }
+
+  // ───────────────────────── Étape 2 : l'aventure ─────────────────────────
+  return (
+    <FlowShell
+      step={2}
+      footer={
+        <>
+          <button type="button" className="btn btn-ghost !px-4" onClick={() => goStep(1)} aria-label={t("common.back")}>
+            <Icon name="back" /> <span className="hidden sm:inline">{t("common.back")}</span>
+          </button>
+          <div className="flex min-w-0 flex-1 items-center justify-end gap-4">
+            <p className="hidden min-w-0 truncate text-right text-[0.95rem] md:block">
+              {chosen ? (
+                <>
+                  <span className="text-ink-soft">{t("create.adventure.barChosen")}</span> <strong>{chosen.title}</strong>
+                  <span className="block text-sm text-ink-soft">{t("create.adventure.freeNote")}</span>
+                </>
+              ) : (
+                <span className="text-ink-soft">{t("create.adventure.barEmpty")}</span>
+              )}
+            </p>
+            <button type="button" className="btn btn-primary min-w-0 flex-1 sm:flex-none" disabled={!chosen || !promptOk || submitting} onClick={submit}>
+              {submitting ? t("create.adventure.submitting") : t("create.adventure.submit")} <Icon name="sparkle" size={20} />
+            </button>
+          </div>
+        </>
+      }
+    >
+      <div className="container-page pt-8 md:pt-12">
+        <h1 className="text-[2.1rem] font-semibold md:text-[2.8rem]">
+          {namesText ? t("create.adventure.title", { names: namesText }) : t("create.adventure.titleFallback")}
+        </h1>
+        <p className="mt-3 text-[1.1rem] text-ink-soft">{t("create.adventure.lead")}</p>
+
+        <div className="scroll-row -mx-5 mt-4 px-5 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label={t("home.catalog.eyebrow")}>
+          <button type="button" className="chip" aria-pressed={category === "all"} onClick={() => setCategory("all")}>
+            {t("create.adventure.all")}
+          </button>
+          {(catalog?.categories ?? [])
+            .filter((c) => compatible.some((tpl) => tpl.category === c.id))
+            .map((c) => (
+              <button key={c.id} type="button" className="chip" aria-pressed={category === c.id} onClick={() => setCategory(c.id)}>
+                {c.label}
+              </button>
+            ))}
+        </div>
+
+        {errorBox}
+
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5" role="radiogroup" aria-label={t("create.adventure.lead")}>
+          {visible.map((tpl) => (
+            <li key={tpl.id}>
+              <AdventureCard tpl={tpl} selected={tpl.id === selected} onSelect={() => setSelected(tpl.id)} />
+            </li>
+          ))}
+        </ul>
+
+        {hiddenCount > 0 && <p className="mt-6 text-[0.95rem] text-ink-soft">{t("create.adventure.hidden", { n: hiddenCount })}</p>}
+
+        {chosen?.custom && (
+          <div className="card mx-auto mt-8 max-w-2xl p-6 md:p-8">
+            <h2 className="text-[1.5rem] font-semibold">{t("create.adventure.customTitle")}</h2>
+            <label htmlFor="custom-prompt" className="mt-4 block font-bold">
+              {t("create.adventure.customLabel")}
+            </label>
+            <p id="custom-hint" className="text-[0.95rem] text-ink-soft">{t("create.adventure.customHint")}</p>
+            <textarea
+              id="custom-prompt"
+              aria-describedby="custom-hint"
+              className="field mt-3 min-h-36 resize-y"
+              maxLength={LIMITS.maxCustomPromptLength}
+              placeholder={t("create.adventure.customPlaceholder")}
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+            />
+            <p className="mt-1 text-right text-sm text-ink-soft">{t("create.adventure.customCount", { n: prompt.length, max: LIMITS.maxCustomPromptLength })}</p>
+          </div>
+        )}
+      </div>
+    </FlowShell>
+  );
+}
+
+function AdventureCard({ tpl, selected, onSelect }: { tpl: TemplateView; selected: boolean; onSelect: () => void }) {
+  const { t } = useI18n();
+  const video = useRef<HTMLVideoElement>(null);
+  // Sur ordinateur, l'aperçu vidéo se lance au survol ; sur téléphone, à la sélection.
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    if (selected) el.play().catch(() => {});
+    else el.pause();
+  }, [selected]);
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={selected}
+      onClick={onSelect}
+      onMouseEnter={() => video.current?.play().catch(() => {})}
+      onMouseLeave={() => !selected && video.current?.pause()}
+      className="group block w-full rounded-[1.4rem] text-left"
+    >
+      <span className={`poster block !rounded-[1.25rem] transition-all duration-200 ${selected ? "ring-[5px] ring-apricot ring-offset-4 ring-offset-cream" : "group-hover:-translate-y-1"}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {tpl.posterUrl && <img src={tpl.posterUrl} alt="" loading="lazy" />}
+        {tpl.videoUrl && <video ref={video} src={tpl.videoUrl} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />}
+        {selected && (
+          <span className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-apricot text-ink shadow-lg">
+            <Icon name="check" />
+          </span>
+        )}
+        <span className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap gap-1.5 p-3">
+          {tpl.custom && <span className="rounded-full bg-lavender px-2.5 py-0.5 text-xs font-bold text-ink">{t("home.catalog.customBadge")}</span>}
+          {tpl.idealForGroups && <span className="rounded-full bg-gold px-2.5 py-0.5 text-xs font-bold text-ink">{t("home.catalog.groups")}</span>}
+        </span>
+      </span>
+      <span className="mt-3 block font-display text-[1.15rem] font-semibold leading-tight">{tpl.title}</span>
+      <span className="mt-1 block text-[0.92rem] leading-snug text-ink-soft">{tpl.tagline}</span>
+      <span className="sr-only">{selected ? t("create.adventure.selected") : t("create.adventure.select")}</span>
+    </button>
+  );
+}
+
+function AnimalCard({
+  animal,
+  index,
+  canRemove,
+  uploading,
+  onFiles,
+  onName,
+  onSpecies,
+  onRemovePhoto,
+  onRemove,
+}: {
+  animal: AnimalView;
+  index: number;
+  canRemove: boolean;
+  uploading: number;
+  onFiles: (files: FileList | File[]) => void;
+  onName: (name: string) => void;
+  onSpecies: (species: Species) => void;
+  onRemovePhoto: (photoId: string) => void;
+  onRemove: () => void;
+}) {
+  const { t } = useI18n();
+  const [name, setName] = useState(animal.name);
+  const [over, setOver] = useState(false);
+  const focused = useRef(false);
+  // Resynchronise le champ si le serveur renvoie un autre prénom (reprise de brouillon, animal retiré...).
+  useEffect(() => {
+    if (!focused.current) setName(animal.name);
+  }, [animal.id, animal.name]);
+  // Le prénom est enregistré tout seul, une demi-seconde après la dernière frappe.
+  useEffect(() => {
+    if (name.trim() === animal.name) return;
+    const timer = setTimeout(() => onName(name), 500);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [name]);
+  const input = useRef<HTMLInputElement>(null);
+  const full = animal.photos.length >= LIMITS.maxPhotosPerAnimal;
+  const label = animal.name.trim() || t("create.animals.unnamed");
+  const uid = `animal-${index}`;
+
+  return (
+    <section
+      aria-labelledby={`${uid}-title`}
+      className={`card p-5 transition-shadow md:p-7 ${over ? "ring-4 ring-lavender" : ""}`}
+      onDragOver={(e) => {
+        e.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setOver(false);
+        onFiles(e.dataTransfer.files);
+      }}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h2 id={`${uid}-title`} className="flex items-center gap-3 text-[1.4rem] font-semibold">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-apricot-soft text-apricot-deep">
+            <Icon name="paw" size={22} />
+          </span>
+          {animal.name.trim() || t("create.animals.cardTitle", { n: index + 1 })}
+        </h2>
+        {canRemove && (
+          <button type="button" onClick={onRemove} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-[0.95rem] font-semibold text-ink-soft hover:text-danger">
+            <Icon name="trash" size={18} /> <span className="hidden sm:inline">{t("create.animals.removeAnimal")}</span>
+            <span className="sr-only sm:hidden">{t("create.animals.removeAnimal")}</span>
+          </button>
+        )}
+      </div>
+
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor={`${uid}-name`} className="block font-bold">
+            {t("create.animals.nameLabel")} <span className="font-normal text-ink-soft">({t("create.animals.nameOptional")})</span>
+          </label>
+          <input
+            id={`${uid}-name`}
+            className="field mt-2"
+            value={name}
+            maxLength={30}
+            autoComplete="off"
+            placeholder={t("create.animals.namePlaceholder")}
+            onChange={(e) => setName(e.target.value)}
+            onFocus={() => (focused.current = true)}
+            onBlur={() => (focused.current = false)}
+          />
+        </div>
+        <fieldset>
+          <legend className="font-bold">{t("create.animals.speciesLabel")}</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {SPECIES.map((s) => (
+              <button key={s} type="button" className="chip" aria-pressed={animal.species === s} onClick={() => animal.species !== s && onSpecies(s)}>
+                {t(`species.${s}`)}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <p className="mt-6 font-bold">{t("create.animals.photosLabel")}</p>
+      <input
+        ref={input}
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+        className="sr-only"
+        tabIndex={-1}
+        aria-hidden="true"
+        data-testid={`${uid}-file`}
+        onChange={(e) => {
+          if (e.target.files) onFiles(e.target.files);
+          e.target.value = "";
+        }}
+      />
+
+      {animal.photos.length === 0 && uploading === 0 ? (
+        <button
+          type="button"
+          onClick={() => input.current?.click()}
+          className="mt-2 flex w-full flex-col items-center justify-center gap-2 rounded-[1.5rem] border-2 border-dashed border-apricot bg-apricot-soft/40 px-5 py-9 text-center transition-colors hover:bg-apricot-soft/70"
+        >
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-apricot text-ink">
+            <Icon name="camera" size={28} />
+          </span>
+          <span className="text-[1.15rem] font-bold">
+            <span className="hidden md:inline">{t("create.animals.drop")}</span>
+            <span className="md:hidden">{t("create.animals.dropMobile")}</span>
+          </span>
+          <span className="hidden text-ink-soft md:inline">{t("create.animals.dropHint")}</span>
+        </button>
+      ) : (
+        <>
+          <ul className="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-4">
+            {animal.photos.map((photo, i) => (
+              <li key={photo.id} className="relative aspect-square overflow-hidden rounded-2xl bg-cream-deep">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo.url} alt={t("create.animals.photoAlt", { n: i + 1, name: label })} className="h-full w-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => onRemovePhoto(photo.id)}
+                  aria-label={`${t("create.animals.removePhoto")} (${i + 1})`}
+                  className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center"
+                >
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-night/80 text-cream">
+                    <Icon name="x" size={16} />
+                  </span>
+                </button>
+              </li>
+            ))}
+            {Array.from({ length: uploading }, (_, i) => (
+              <li key={`up-${i}`} className="flex aspect-square animate-pulse items-center justify-center rounded-2xl bg-lavender-soft text-lavender-deep" role="status" aria-label={t("create.animals.uploading")}>
+                <Icon name="camera" size={26} />
+              </li>
+            ))}
+            {!full && (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => input.current?.click()}
+                  className="flex aspect-square w-full flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-ink/25 font-bold transition-colors hover:border-ink hover:bg-cream"
+                >
+                  <Icon name="plus" /> {t("create.animals.more")}
+                </button>
+              </li>
+            )}
+          </ul>
+          <p className="mt-3 text-[0.95rem] text-ink-soft" aria-live="polite">
+            {animal.photos.length === 1 && uploading === 0
+              ? t("create.animals.countOne")
+              : t("create.animals.count", { n: animal.photos.length, max: LIMITS.maxPhotosPerAnimal })}
+          </p>
+        </>
+      )}
+    </section>
+  );
+}

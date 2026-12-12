@@ -1,0 +1,10 @@
+{
+  "test": "MG-A3-ski-10s",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "sand-ai/magi-2/reference-to-video",
+  "jobId": "01a265f8-37a2-7ac0-9272-bca348519496",
+  "seconds": 425,
+  "costUsdEstimate": 1,
+  "output": "output.mp4"
+}

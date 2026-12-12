@@ -1,0 +1,144 @@
+{
+  "_comment": "Catalogue des modèles testables. Prix API en USD, relevés le 2026-12-08 (sources dans priceSources). magnificFree : 'verified' = vu « Credit-free » dans l'interface Magnific du propriétaire ; 'unverified' = à vérifier dans Chrome avant tout test ; 'no' = payant en crédits.",
+  "checkedAt": "2026-12-08",
+  "models": [
+    {
+      "id": "nano-banana-2.1",
+      "label": "Google Nano Banana 2.1 (Magnific)",
+      "kind": "image-edit",
+      "methods": ["A", "C"],
+      "inputs": ["prompt", "reference images"],
+      "magnificFree": "verified",
+      "magnificNotes": "Utilisé pour les 17 images d'illustration : 9:16, 1K, x1, mode Relax, « Credit-free generations ».",
+      "api": { "usdPerImage": 0.08, "resolution": "1K", "provider": "fal (Nano Banana 2)" },
+      "priceSources": ["https://fal.ai/learn/tools/nano-banana-vs-seedream", "https://prodia.com/pricing"]
+    },
+    {
+      "id": "nano-banana",
+      "label": "Google Nano Banana (Gemini 2.5 Flash Image)",
+      "kind": "image-edit",
+      "methods": ["A", "C"],
+      "inputs": ["prompt", "reference images"],
+      "magnificFree": "unverified",
+      "api": { "usdPerImage": 0.039, "resolution": "1K", "provider": "fal / Prodia" },
+      "priceSources": ["https://anotherwrapper.com/tools/llm-pricing/image-models/gemini-25-flash-image-nano-banana"]
+    },
+    {
+      "id": "seedream-4-edit",
+      "label": "ByteDance Seedream 4.0 Edit",
+      "kind": "image-edit",
+      "methods": ["A", "C"],
+      "inputs": ["prompt", "reference images"],
+      "magnificFree": "unverified",
+      "api": { "usdPerImage": 0.03, "resolution": "2K", "provider": "fal" },
+      "priceSources": ["https://fal.ai/learn/tools/nano-banana-vs-seedream"]
+    },
+    {
+      "id": "nano-banana-pro",
+      "label": "Google Nano Banana Pro",
+      "kind": "image-edit",
+      "methods": ["A", "C"],
+      "inputs": ["prompt", "reference images"],
+      "magnificFree": "unverified",
+      "api": { "usdPerImage": 0.15, "resolution": "1K", "provider": "fal" },
+      "priceSources": ["https://fal.ai/learn/tools/nano-banana-vs-seedream"]
+    },
+    {
+      "id": "kling-2.5",
+      "label": "Kling 2.5",
+      "kind": "image-to-video",
+      "methods": ["A", "C"],
+      "inputs": ["start image", "prompt"],
+      "durations": [5, 10],
+      "magnificFree": "verified",
+      "magnificNotes": "Kling 2.5, 720p, 5 s, ∞ ON, mode Relax : « Credit-free video generations at this resolution ». Le 1080p consomme des crédits.",
+      "api": { "usdPerSecond": { "720p": 0.042, "1080p": 0.07 }, "provider": "Kling officiel (2.5 Turbo, sans audio) ; fal 2.5 Turbo standard = 0,042 $/s" },
+      "priceSources": ["https://kling.ai/document-api/pricing/base/video.md", "https://fal.ai/models/fal-ai/kling-video/v2.5-turbo/standard/image-to-video/llms.txt"]
+    },
+    {
+      "id": "kling-2.6",
+      "label": "Kling 2.6 (début + fin d'image)",
+      "kind": "image-to-video",
+      "methods": ["A", "C"],
+      "inputs": ["start image", "end image (option)", "prompt"],
+      "durations": [5, 10],
+      "magnificFree": "unverified",
+      "api": { "usdPerSecond": { "720p": 0.042, "1080p": 0.07 }, "provider": "Kling officiel, sans audio" },
+      "priceSources": ["https://kling.ai/document-api/pricing/base/video.md", "https://fal.ai/models/fal-ai/kling-video/v2.6/pro/image-to-video"]
+    },
+    {
+      "id": "kling-2.6-motion",
+      "label": "Kling 2.6 Motion Control",
+      "kind": "motion-transfer",
+      "methods": ["B"],
+      "inputs": ["character image", "reference video", "prompt (option)"],
+      "magnificFree": "unverified",
+      "magnificNotes": "Présent dans l'API Magnific (/api-reference/image-to-video/kling-motion). Pages fournisseurs : pensé pour portraits et personnages en pied ; animaux non mentionnés → à tester.",
+      "api": { "usdPerSecond": { "720p": 0.07, "1080p": 0.112 }, "provider": "Kling officiel ; fal v2.6 standard = 0,07 $/s" },
+      "priceSources": ["https://kling.ai/document-api/pricing/base/video.md", "https://fal.ai/kling-motion-control"]
+    },
+    {
+      "id": "kling-3.0-motion",
+      "label": "Kling 3.0 Motion Control",
+      "kind": "motion-transfer",
+      "methods": ["B"],
+      "inputs": ["character image", "reference video", "prompt (option)"],
+      "magnificFree": "unverified",
+      "api": { "usdPerSecond": { "720p": 0.126, "1080p": 0.168 }, "provider": "Kling officiel" },
+      "priceSources": ["https://kling.ai/document-api/pricing/base/video.md"]
+    },
+    {
+      "id": "kling-o1-ref",
+      "label": "Kling O1 / 3.0 Omni avec vidéo de référence",
+      "kind": "video-edit",
+      "methods": ["B"],
+      "inputs": ["reference images", "reference video", "prompt"],
+      "magnificFree": "unverified",
+      "api": { "usdPerSecond": { "720p": 0.126, "1080p": 0.168 }, "provider": "Kling officiel" },
+      "priceSources": ["https://kling.ai/document-api/pricing/base/video.md"]
+    },
+    {
+      "id": "wan-2.2-animate-replace",
+      "label": "Wan 2.2 Animate Replace",
+      "kind": "character-replace",
+      "methods": ["B"],
+      "inputs": ["reference video", "character image"],
+      "magnificFree": "unverified",
+      "magnificNotes": "Remplace le personnage d'une vidéo de référence par celui d'une image. Animaux non mentionnés → à tester. Poids ouverts (exécution locale possible en théorie, mais 14B : trop lourd pour 8 Go).",
+      "api": { "usdPerSecond": { "480p": 0.06, "720p": 0.12 }, "provider": "fal : 0,04 $ (480p) / 0,08 $ (720p) par tranche de 16 images ; ramené ici à des secondes réelles à 24 i/s (×1,5)" },
+      "priceSources": ["https://fal.ai/models/fal-ai/wan/v2.2-14b/animate/replace/llms.txt"]
+    },
+    {
+      "id": "seedance-2.0-mini",
+      "label": "Seedance 2.0 Mini",
+      "kind": "image-to-video",
+      "methods": ["A", "C"],
+      "inputs": ["start image", "end image (option)", "prompt"],
+      "durations": [4, 15],
+      "magnificFree": "unverified",
+      "api": { "usdPerSecond": { "480p": 0.0721, "720p": 0.1547 }, "provider": "fal (facturation au token)" },
+      "priceSources": ["https://fal.ai/models/bytedance/seedance-2.0/mini/image-to-video/llms.txt"]
+    },
+    {
+      "id": "kling-4.0",
+      "label": "Kling 4.0",
+      "kind": "image-to-video",
+      "methods": ["A", "C"],
+      "inputs": ["start image", "prompt"],
+      "magnificFree": "unverified",
+      "api": { "usdPerSecond": { "720p": 0.157, "1080p": 0.235 }, "provider": "Kling officiel" },
+      "priceSources": ["https://kling.ai/document-api/pricing/base/video.md"]
+    },
+    {
+      "id": "wan-2.2-ti2v-5b-local",
+      "label": "Wan 2.2 TI2V 5B (local, RTX 3070 Ti 8 Go)",
+      "kind": "image-to-video",
+      "methods": ["A", "C"],
+      "inputs": ["start image", "prompt"],
+      "magnificFree": "n/a",
+      "magnificNotes": "Recherche seulement : nécessite ComfyUI + ~10 à 20 Go de poids à télécharger (accord du propriétaire requis). 8 Go de VRAM = déchargement mémoire, rendu lent, qualité inférieure à Kling attendue.",
+      "api": { "usdPerSecond": { "720p": 0 }, "provider": "local (électricité seulement)" },
+      "priceSources": ["https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B", "https://docs.comfy.org/tutorials/video/wan/wan2_2"]
+    }
+  ]
+}

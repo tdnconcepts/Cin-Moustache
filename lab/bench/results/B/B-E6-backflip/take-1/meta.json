@@ -1,0 +1,10 @@
+{
+  "test": "B-E6-backflip",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "xai/grok-imagine-video/edit-video",
+  "jobId": "01a2656b-136c-7be2-a86f-3ad373fc6bf7",
+  "seconds": 56,
+  "costUsdEstimate": 0.3,
+  "output": "output.mp4"
+}

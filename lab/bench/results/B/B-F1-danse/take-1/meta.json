@@ -1,0 +1,10 @@
+{
+  "test": "B-F1-danse",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "bytedance/seedance-2.0/mini/image-to-video",
+  "jobId": "01a2656b-ebb2-7021-8061-7fc5696bc30f",
+  "seconds": 130,
+  "costUsdEstimate": 0.36,
+  "output": "output.mp4"
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "fal-ai/kling-video/o3/pro/video-to-video/edit",
+  "input": {
+    "prompt": "@Video1: Keep this exact video: the same cat, the same kitchen, the same objects, the same lighting, the same framing and the same handheld phone camera movement. Only change what the cat does. It must look like real, unedited smartphone footage filmed at home, not a cinematic or generated scene. Change: the cat crouches, jumps and does a full backflip in the air, then lands perfectly on its four paws and keeps walking. The cat looks exactly like @Image1.",
+    "video_url": "@VID_5S_720",
+    "image_urls": [
+      "@REF_FACE"
+    ],
+    "keep_audio": false
+  }
+}

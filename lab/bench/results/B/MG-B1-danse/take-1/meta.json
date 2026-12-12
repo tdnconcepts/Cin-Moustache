@@ -1,0 +1,12 @@
+{
+  "test": "MG-B1-danse",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "sand-ai/magi-2/reference-to-video",
+  "jobId": "01a265bf-9a70-7352-888d-5462deeb8421",
+  "seconds": 188,
+  "costUsdEstimate": 0.5,
+  "charged": "probable (vérifier le tableau de bord fal)",
+  "output": null,
+  "error": "fal : échec 504 [{\"loc\":[\"body\"],\"msg\":\"Downstream service unavailable\",\"type\":\"downstream_service_unavailable\",\"url\":\"https://docs.fal.ai/errors#downstream_service_unavailable\",\"input\":null}]"
+}

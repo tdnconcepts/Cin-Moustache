@@ -1,0 +1,10 @@
+{
+  "test": "A-I2-surf",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "bytedance/seedance-2.0/mini/image-to-video",
+  "jobId": "01a26573-a476-7962-9dce-6d424885c079",
+  "seconds": 115,
+  "costUsdEstimate": 0.36,
+  "output": "output.mp4"
+}

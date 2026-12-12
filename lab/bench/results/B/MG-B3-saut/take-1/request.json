@@ -1,0 +1,15 @@
+{
+  "endpoint": "sand-ai/magi-2/reference-to-video",
+  "input": {
+    "prompt": "The reference video is a real smartphone clip of the cat shown in the reference image. Reproduce the reference video exactly (same cat, same kitchen, same lighting, same framing, same handheld phone camera movement), except: the cat suddenly leaps spectacularly onto the wooden side table in one big acrobatic jump and lands gracefully. It must look like real, unedited smartphone footage.",
+    "reference_video_urls": [
+      "@VID_5S_480"
+    ],
+    "reference_image_urls": [
+      "@REF_FACE_CROP"
+    ],
+    "duration": 5,
+    "aspect_ratio": "9:16",
+    "generate_audio": false
+  }
+}

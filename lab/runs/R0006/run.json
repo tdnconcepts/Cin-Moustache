@@ -1,0 +1,68 @@
+{
+  "id": "R0006",
+  "createdAt": "2026-12-08T12:46:29.948Z",
+  "status": "done",
+  "recipe": "super-heros",
+  "shot": "s1",
+  "shotName": null,
+  "method": "A",
+  "step": "video",
+  "model": "kling-2.5",
+  "modelLabel": "Kling 2.5",
+  "platform": "magnific-ui",
+  "reference": "chat-roux-01",
+  "inputs": [
+    {
+      "type": "run",
+      "id": "R0005"
+    }
+  ],
+  "prompt": "(non enregistré : visuel d'illustration du site, généré avant la création du labo)",
+  "negative": null,
+  "params": {
+    "seconds": 5,
+    "resolution": "720p",
+    "mode": "relax"
+  },
+  "credits": {
+    "shown": 0,
+    "note": "« Credit-free » affiché"
+  },
+  "timing": {
+    "submittedAt": null,
+    "finishedAt": null,
+    "elapsedSeconds": null,
+    "waitedSeconds": null
+  },
+  "theoreticalCost": {
+    "usd": 0.21,
+    "eur": 0.1945,
+    "basis": "5 s × 0.042 $/s (720p)",
+    "production": {
+      "resolution": "1080p",
+      "usd": 0.35,
+      "eur": 0.3241
+    },
+    "sources": [
+      "https://kling.ai/document-api/pricing/base/video.md",
+      "https://fal.ai/models/fal-ai/kling-video/v2.5-turbo/standard/image-to-video/llms.txt"
+    ],
+    "step": "video"
+  },
+  "outputs": [
+    {
+      "file": "output-1.mp4",
+      "kind": "video",
+      "width": 716,
+      "height": 1284,
+      "duration": 5.04,
+      "source": "assets\\examples-src\\super-compagnon.mp4"
+    }
+  ],
+  "evaluations": [],
+  "notes": [
+    "Temps de génération non mesuré (mode Relax, plusieurs minutes).",
+    "Baseline : visuel du site ; prompt, négatif et temps non enregistrés. Plan rattaché par ressemblance."
+  ],
+  "baseline": true
+}

@@ -1,0 +1,329 @@
+import Link from "next/link";
+import { Accent } from "@/components/Accent";
+import { AnimalCounter } from "@/components/AnimalCounter";
+import { BeforeAfter } from "@/components/BeforeAfter";
+import { HomeCatalog } from "@/components/HomeCatalog";
+import { Icon } from "@/components/Icon";
+import { VideoPoster } from "@/components/VideoPoster";
+import { createT, formatPrice, getMessages, getNode } from "@/i18n";
+import { DEFAULT_LOCALE } from "@/i18n/config";
+import { loadPublicCatalog } from "@/server/public-data";
+
+type Item = { title: string; text: string };
+
+function Cta({ label, large = true }: { label: string; large?: boolean }) {
+  return (
+    <Link href="/creer" className={`btn btn-primary ${large ? "btn-lg" : ""}`}>
+      {label} <Icon name="arrow" />
+    </Link>
+  );
+}
+
+function Sparkles({ className = "" }: { className?: string }) {
+  // Décor discret : quelques étoiles qui scintillent (désactivées si animations réduites).
+  const stars = [
+    { x: "6%", y: "12%", s: 22, d: "0s", c: "text-lavender" },
+    { x: "88%", y: "6%", s: 30, d: "0.8s", c: "text-gold" },
+    { x: "96%", y: "62%", s: 18, d: "1.6s", c: "text-lavender" },
+    { x: "2%", y: "78%", s: 26, d: "2.2s", c: "text-gold" },
+  ];
+  return (
+    <div className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden="true">
+      {stars.map((st, i) => (
+        <span key={i} className={`absolute animate-twinkle ${st.c}`} style={{ left: st.x, top: st.y, animationDelay: st.d }}>
+          <Icon name="sparkle" size={st.s} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+export default async function HomePage() {
+  const messages = getMessages();
+  const t = createT(messages);
+  const { catalog, pricing, animalCount } = await loadPublicCatalog(DEFAULT_LOCALE);
+
+  const featured = catalog.templates.filter((tpl) => tpl.featured && !tpl.custom);
+  const [star, left, right] = [featured[0], featured[2] ?? featured[1], featured[1]];
+  const steps = getNode<Item[]>(messages, "home.steps.items");
+  const receive = getNode<Item[]>(messages, "home.receive.items");
+  const trust = getNode<Item[]>(messages, "home.trust.items");
+  const faq = getNode<{ q: string; a: string }[]>(messages, "home.faq.items");
+  const bullets = getNode<string[]>(messages, "home.hero.bullets");
+  const stepIcons = ["camera", "film", "sparkle"];
+  const receiveIcons = ["film", "music", "paw", "heart"];
+  const trustIcons = ["lock", "shield", "eye"];
+
+  return (
+    <>
+      {/* ───────── Héros ───────── */}
+      <section className="relative overflow-hidden">
+        <div className="container-page grid gap-x-8 gap-y-7 pb-16 pt-7 md:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_auto] lg:gap-y-0 lg:pb-24">
+          <div className="animate-rise lg:col-start-1 lg:row-start-1 lg:self-end">
+            <p className="eyebrow">{t("home.hero.eyebrow")}</p>
+            <h1 className="mt-4 text-[2.55rem] font-semibold sm:mt-5 sm:text-[3.8rem] lg:text-[4.6rem]">
+              {t("home.hero.title1")}
+              <br />
+              <span className="relative inline-block italic text-apricot-deep">
+                {t("home.hero.title2")}
+                <svg className="absolute -bottom-2 left-0 w-full text-gold" viewBox="0 0 300 12" preserveAspectRatio="none" height="12" aria-hidden="true">
+                  <path d="M2 8 Q75 1 150 6 T298 5" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                </svg>
+              </span>
+            </h1>
+          </div>
+
+          {/* Sur téléphone, le bouton passe avant le texte, juste sous les affiches. */}
+          <div className="flex animate-rise flex-col lg:col-start-1 lg:row-start-2 lg:self-start">
+            <p className="order-2 mt-7 max-w-xl text-[1.15rem] text-ink-soft md:text-[1.25rem] lg:order-none">{t("home.hero.lead")}</p>
+            <div className="order-1 mt-3 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center lg:order-none lg:mt-8">
+              <Cta label={t("common.cta")} />
+            </div>
+            <ul className="order-3 mt-7 flex flex-col gap-2.5 text-[1rem] font-semibold sm:flex-row sm:flex-wrap sm:gap-x-6">
+              {bullets.map((b) => (
+                <li key={b} className="flex items-center gap-2">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-lavender-soft text-lavender-deep">
+                    <Icon name="check" size={15} />
+                  </span>
+                  {b}
+                </li>
+              ))}
+            </ul>
+            {animalCount !== null && (
+              <div className="order-4">
+                <AnimalCounter value={animalCount} template={t(animalCount === 0 ? "home.hero.counterZero" : animalCount === 1 ? "home.hero.counterOne" : "home.hero.counter")} locale={DEFAULT_LOCALE} />
+              </div>
+            )}
+          </div>
+
+          {star && (
+            <div className="relative row-start-2 mx-auto w-full max-w-[17.5rem] sm:max-w-[26rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[30rem] lg:self-center">
+              <Sparkles />
+              <div className="relative flex items-center justify-center py-4">
+                {left && (
+                  <div className="absolute left-0 w-[42%] animate-float opacity-95" style={{ ["--tilt" as string]: "-9deg", animationDelay: "-2s" }}>
+                    <div className="poster">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={left.posterUrl ?? ""} alt="" loading="eager" />
+                    </div>
+                  </div>
+                )}
+                {right && (
+                  <div className="absolute right-0 w-[42%] animate-float opacity-95" style={{ ["--tilt" as string]: "8deg", animationDelay: "-4s" }}>
+                    <div className="poster">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={right.posterUrl ?? ""} alt="" loading="eager" />
+                    </div>
+                  </div>
+                )}
+                <div className="relative z-10 w-[58%]">
+                  <VideoPoster
+                    poster={star.posterUrl}
+                    video={star.videoUrl}
+                    alt={t("home.hero.posterLabel", { title: star.title })}
+                    autoplayInView
+                    priority
+                    className="ring-[6px] ring-paper"
+                  />
+                  <div className="ticket absolute -bottom-5 left-1/2 z-30 w-max max-w-[170%] -translate-x-1/2 px-4 py-2 text-center shadow-lg sm:max-w-[115%] sm:px-6 sm:py-2.5">
+                    <span className="block text-[0.62rem] font-bold uppercase tracking-[0.1em] text-apricot-deep sm:text-[0.7rem] sm:tracking-[0.16em]">{t("common.freePreview")}</span>
+                    <span className="font-display text-[1.05rem] font-semibold">{star.title}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ───────── Avant / après ───────── */}
+      <section className="bg-paper py-16 md:py-24">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-2">
+          <div className="reveal order-2 lg:order-1">
+            <BeforeAfter before="/media/home/before.webp" after={star?.posterUrl ?? ""} />
+          </div>
+          <div className="order-1 lg:order-2">
+            <p className="eyebrow">{t("home.proof.eyebrow")}</p>
+            <h2 className="mt-4 text-[2.1rem] font-semibold md:text-[2.9rem]"><Accent text={t("home.proof.title")} /></h2>
+            <p className="mt-5 text-[1.12rem] text-ink-soft">{t("home.proof.lead")}</p>
+            <p className="mt-5 rounded-2xl bg-lavender-soft px-4 py-3 text-[0.92rem] text-ink">{t("home.proof.note")}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── Trois étapes ───────── */}
+      <section id="comment" className="py-16 md:py-24">
+        <div className="container-page">
+          <p className="eyebrow">{t("home.steps.eyebrow")}</p>
+          <h2 className="mt-4 max-w-2xl text-[2.1rem] font-semibold md:text-[2.9rem]"><Accent text={t("home.steps.title")} /></h2>
+          <ol className="mt-10 grid gap-6 md:grid-cols-3">
+            {steps.map((step, i) => (
+              <li key={step.title} className="card reveal overflow-hidden">
+                {/* Bandeau de clap */}
+                <div
+                  className="flex h-12 items-center justify-between bg-ink px-5 text-cream"
+                  style={{ backgroundImage: "repeating-linear-gradient(-55deg, transparent 0 22px, rgb(251 243 228 / 0.14) 22px 44px)" }}
+                >
+                  <span className="text-sm font-bold uppercase tracking-[0.16em]">{t("home.steps.scene", { n: i + 1 })}</span>
+                  <Icon name={stepIcons[i]} size={20} className="text-gold" />
+                </div>
+                <div className="p-6 md:p-7">
+                  <span className="font-display text-[3.4rem] font-semibold italic leading-none text-apricot" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-3 text-[1.5rem] font-semibold">{step.title}</h3>
+                  <p className="mt-2 text-ink-soft">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10 flex justify-center">
+            <Cta label={t("common.cta")} />
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── À l'affiche (exemples vidéo) ───────── */}
+      <section className="overflow-hidden bg-night py-16 text-cream md:py-24">
+        <div className="container-page">
+          <p className="eyebrow !text-gold">{t("home.examples.eyebrow")}</p>
+          <h2 className="mt-4 max-w-3xl text-[2.1rem] font-semibold md:text-[2.9rem]"><Accent text={t("home.examples.title")} tone="gold" /></h2>
+          <p className="mt-4 max-w-2xl text-[1.1rem] text-cream/75">{t("home.examples.lead")}</p>
+        </div>
+        <div className="container-page !pr-0 md:!pr-10">
+          <ul className="scroll-row mt-8 pr-5" aria-label={t("home.examples.eyebrow")}>
+            {featured.slice(0, 8).map((tpl) => (
+              <li key={tpl.id} className="lift w-[62vw] max-w-[15.5rem] sm:w-[15.5rem]">
+                <VideoPoster poster={tpl.posterUrl} video={tpl.videoUrl} alt={tpl.title} />
+                <p className="mt-3 font-display text-[1.15rem] font-semibold">{tpl.title}</p>
+                <p className="text-sm text-cream/65">{tpl.tagline}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="pr-5 text-sm text-cream/60">
+            {t("home.examples.tap")} · {t("home.examples.note")}
+          </p>
+        </div>
+      </section>
+
+      {/* ───────── Catalogue ───────── */}
+      <section id="aventures" className="py-16 md:py-24">
+        <div className="container-page">
+          <p className="eyebrow">{t("home.catalog.eyebrow")}</p>
+          <h2 className="mt-4 text-[2.1rem] font-semibold md:text-[2.9rem]"><Accent text={t("home.catalog.title")} /></h2>
+          <p className="mb-6 mt-3 text-[1.1rem] text-ink-soft">{t("home.catalog.lead")}</p>
+          <HomeCatalog catalog={catalog} />
+        </div>
+      </section>
+
+      {/* ───────── Ticket : aperçu gratuit ───────── */}
+      <section className="relative overflow-clip bg-lavender-soft py-16 md:py-20">
+        <Sparkles />
+        <div className="container-page relative">
+          <div className="ticket reveal mx-auto grid max-w-4xl shadow-[var(--shadow-lift)] md:grid-cols-[1fr_auto]" style={{ ["--notch" as string]: "18px" }}>
+            <div className="p-8 md:p-12">
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-apricot-deep">{t("home.ticket.label")}</p>
+              <h2 className="mt-2 text-[2rem] font-semibold md:text-[2.7rem]"><Accent text={t("home.ticket.title")} /></h2>
+              <p className="mt-4 max-w-xl text-[1.08rem] text-ink-soft">{t("home.ticket.text")}</p>
+              <div className="mt-7">
+                <Cta label={t("common.cta")} />
+              </div>
+              <p className="mt-4 text-sm font-semibold text-ink-soft">{t("home.ticket.small")}</p>
+            </div>
+            <div className="flex items-center justify-center border-t-2 border-dashed border-ink/20 bg-apricot-soft p-6 md:w-44 md:border-l-2 md:border-t-0">
+              <span className="font-display text-[2rem] font-semibold italic text-apricot-deep md:[writing-mode:vertical-rl] md:rotate-180 md:text-[2.4rem]">
+                {t("home.ticket.stub")}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── Ce que vous recevez ───────── */}
+      <section className="py-16 md:py-24">
+        <div className="container-page grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-start">
+          <div>
+            <p className="eyebrow">{t("home.receive.eyebrow")}</p>
+            <h2 className="mt-4 text-[2.1rem] font-semibold md:text-[2.9rem]"><Accent text={t("home.receive.title")} /></h2>
+            <ul className="mt-9 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+              {receive.map((item, i) => (
+                <li key={item.title} className="reveal flex gap-4">
+                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-apricot-soft text-apricot-deep">
+                    <Icon name={receiveIcons[i]} size={24} />
+                  </span>
+                  <div>
+                    <h3 className="text-[1.25rem] font-semibold">{item.title}</h3>
+                    <p className="mt-1 text-ink-soft">{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <aside className="card p-8 text-center lg:sticky lg:top-28">
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-ink-soft">{t("home.receive.priceLabel")}</p>
+            <p className="mt-2 font-display text-[3.6rem] font-semibold leading-none">{formatPrice(pricing.videoCents, pricing.currency)}</p>
+            {pricing.isTestPricing && <p className="tag-sim mt-3">{t("common.testPrice")}</p>}
+            <p className="mt-4 text-ink-soft">{t("home.receive.priceNote", { price: formatPrice(pricing.upgrade4kCents, pricing.currency) })}</p>
+            <Link href="/creer" className="btn btn-primary mt-6 w-full">
+              {t("common.ctaShort")} <Icon name="arrow" />
+            </Link>
+            {pricing.isTestPricing && <p className="mt-4 text-xs text-ink-soft">{t("home.receive.testNote")}</p>}
+          </aside>
+        </div>
+      </section>
+
+      {/* ───────── Confiance ───────── */}
+      <section className="bg-paper py-16 md:py-20">
+        <div className="container-page">
+          <h2 className="text-center text-[2rem] font-semibold md:text-[2.6rem]"><Accent text={t("home.trust.title")} /></h2>
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+            {trust.map((item, i) => (
+              <li key={item.title} className="reveal rounded-[1.75rem] bg-cream p-7">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-lavender-soft text-lavender-deep">
+                  <Icon name={trustIcons[i]} size={24} />
+                </span>
+                <h3 className="mt-4 text-[1.3rem] font-semibold">{item.title}</h3>
+                <p className="mt-2 text-ink-soft">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ───────── Questions ───────── */}
+      <section id="questions" className="py-16 md:py-24">
+        <div className="container-page max-w-3xl">
+          <p className="eyebrow">{t("home.faq.eyebrow")}</p>
+          <h2 className="mt-4 text-[2.1rem] font-semibold md:text-[2.9rem]"><Accent text={t("home.faq.title")} /></h2>
+          <div className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
+            {faq.map((item) => (
+              <details key={item.q} className="group">
+                <summary className="flex min-h-16 list-none items-center justify-between gap-4 py-4 text-[1.15rem] font-bold [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-paper shadow-sm transition-transform duration-200 group-open:rotate-180">
+                    <Icon name="chevron" size={20} />
+                  </span>
+                </summary>
+                <p className="pb-6 pr-10 text-[1.05rem] text-ink-soft">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── Dernier appel ───────── */}
+      <section className="pb-20">
+        <div className="container-page">
+          <div className="reveal relative overflow-hidden rounded-[2.25rem] bg-apricot px-6 py-14 text-center md:px-12 md:py-20">
+            <Sparkles className="[&_span]:!text-paper/70" />
+            <h2 className="relative mx-auto max-w-3xl text-[2.2rem] font-semibold md:text-[3.2rem]"><Accent text={t("home.final.title")} tone="ink" /></h2>
+            <p className="relative mx-auto mt-4 max-w-xl text-[1.15rem] font-medium">{t("home.final.text")}</p>
+            <Link href="/creer" className="btn btn-lg relative mt-8 bg-ink text-cream shadow-[0_4px_0_#000] hover:-translate-y-0.5">
+              {t("common.cta")} <Icon name="arrow" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

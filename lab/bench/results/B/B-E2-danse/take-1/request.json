@@ -1,0 +1,11 @@
+{
+  "endpoint": "fal-ai/kling-video/o1/standard/video-to-video/edit",
+  "input": {
+    "prompt": "Keep this exact video: the same cat, the same kitchen, the same objects, the same lighting, the same framing and the same handheld phone camera movement. Only change what the cat does. It must look like real, unedited smartphone footage filmed at home, not a cinematic or generated scene. Change: the cat stands up on its hind legs and dances for a few seconds, swaying and moving its front paws to a rhythm, then drops back on four paws. The cat looks exactly like @Image1.",
+    "video_url": "@VID_5S_720",
+    "image_urls": [
+      "@REF_FACE"
+    ],
+    "keep_audio": false
+  }
+}

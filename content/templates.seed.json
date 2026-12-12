@@ -1,0 +1,397 @@
+{
+  "$comment": "Catalogue initial des aventures. Ce fichier ne sert qu'au premier remplissage de la base (npm run setup). Ensuite, les aventures se gèrent depuis /admin, sans toucher au code. Les médias suivent la convention /media/templates/<slug>/{poster.webp,preview.mp4,film.mp4}.",
+  "categories": [
+    {
+      "id": "sport",
+      "fr": "Sport & sensations"
+    },
+    {
+      "id": "scene",
+      "fr": "Musique & spectacle"
+    },
+    {
+      "id": "heros",
+      "fr": "Héros & missions"
+    },
+    {
+      "id": "fetes",
+      "fr": "Fêtes"
+    },
+    {
+      "id": "epopees",
+      "fr": "Grandes épopées"
+    }
+  ],
+  "templates": [
+    {
+      "slug": "roi-des-pistes",
+      "category": "sport",
+      "featured": true,
+      "fr": {
+        "title": "Le roi des pistes",
+        "tagline": "Poudreuse, slalom et bonnet de champion.",
+        "description": "Votre animal dévale une piste enneigée au lever du soleil, enchaîne les virages comme un pro et termine par un freinage qui fait voler la neige."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic alpine ski run, the pet wearing a red knitted bobble hat, face fully visible (no goggles), carving turns in fresh powder, snow spray, handheld tracking shot.",
+        "wardrobe": "red knitted bobble hat, small skis",
+        "musicMood": "upbeat-alpine"
+      }
+    },
+    {
+      "slug": "roi-de-la-danse",
+      "category": "scene",
+      "featured": true,
+      "fr": {
+        "title": "Le roi de la danse",
+        "tagline": "Chapeau noir, veste à paillettes, public en délire.",
+        "description": "Sous les projecteurs d'une immense salle de concert, votre animal enchaîne des pas de danse spectaculaires, chapeau noir vissé sur la tête et tenue scintillante."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "Photorealistic arena concert stage, the pet as an original star dancer wearing a black fedora and a sparkling sequin jacket, dramatic spotlights, cheering crowd silhouettes.",
+        "wardrobe": "black fedora, sparkling sequin jacket (original design)",
+        "musicMood": "funk-pop-original"
+      }
+    },
+    {
+      "slug": "super-compagnon",
+      "category": "heros",
+      "featured": true,
+      "fr": {
+        "title": "Super compagnon",
+        "tagline": "Une cape, un masque, une ville à sauver.",
+        "description": "Cape au vent au sommet d'un gratte-ciel, votre animal s'élance au secours de la ville et atterrit en héros sous les applaudissements."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic city rooftop at sunset, the pet as an original superhero with a flowing cape and eye mask, heroic low-angle shot, then flying between skyscrapers.",
+        "wardrobe": "original superhero cape and eye mask, no existing franchise emblem",
+        "musicMood": "heroic-orchestral"
+      }
+    },
+    {
+      "slug": "mission-noel",
+      "category": "fetes",
+      "featured": true,
+      "fr": {
+        "title": "La mission de Noël",
+        "tagline": "Un traîneau, des cadeaux, une nuit magique.",
+        "description": "Aux commandes d'un traîneau scintillant, votre animal survole les toits enneigés et dépose les cadeaux juste à temps pour le matin de Noël."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic Christmas night, the pet wearing a red festive hat driving a sleigh full of presents above snowy rooftops, warm window lights, gentle snowfall.",
+        "wardrobe": "red festive hat, sleigh, wrapped presents",
+        "musicMood": "christmas-bells-original"
+      }
+    },
+    {
+      "slug": "pompier-de-choc",
+      "category": "heros",
+      "featured": false,
+      "fr": {
+        "title": "Pompier de choc",
+        "tagline": "Casque sur la tête, courage plein les pattes.",
+        "description": "Sirène, grande échelle et lance à eau : votre animal part en intervention et revient en héros du quartier."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic firefighter scene, the pet wearing a firefighter helmet beside a red fire engine at dusk, heroic slow motion, safe family-friendly tone.",
+        "wardrobe": "firefighter helmet and jacket",
+        "musicMood": "heroic-brass"
+      }
+    },
+    {
+      "slug": "star-du-foot",
+      "category": "sport",
+      "featured": true,
+      "fr": {
+        "title": "La star du foot",
+        "tagline": "Un stade plein, un dribble, et… but !",
+        "description": "Votre animal entre sur la pelouse d'un stade en fusion, dribble toute la défense et marque le but de la victoire."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic football stadium at night under floodlights, the pet in an original unbranded jersey dribbling and scoring, confetti, roaring crowd.",
+        "wardrobe": "original unbranded football jersey",
+        "musicMood": "stadium-anthem-original"
+      }
+    },
+    {
+      "slug": "grand-chef",
+      "category": "epopees",
+      "featured": false,
+      "fr": {
+        "title": "Le grand chef",
+        "tagline": "Toque blanche et coup de patte de génie.",
+        "description": "Dans la cuisine d'un grand restaurant, votre animal fait sauter les poêles, dresse une assiette parfaite et salue la salle."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 2,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic fine-dining kitchen, the pet wearing a white chef's toque, flipping a pan with flames, plating a dish, warm copper tones.",
+        "wardrobe": "chef's toque and white jacket",
+        "musicMood": "playful-jazz"
+      }
+    },
+    {
+      "slug": "mission-espace",
+      "category": "heros",
+      "featured": true,
+      "fr": {
+        "title": "Mission espace",
+        "tagline": "Trois, deux, un… décollage !",
+        "description": "En combinaison d'astronaute, votre animal flotte dans sa capsule, pose la patte sur une planète inconnue et plante son drapeau."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic space adventure, the pet in an astronaut suit with a clear helmet, floating in a capsule then walking on a moon-like surface with a ringed planet behind.",
+        "wardrobe": "astronaut suit, clear helmet",
+        "musicMood": "epic-space-synth"
+      }
+    },
+    {
+      "slug": "a-toute-vitesse",
+      "category": "sport",
+      "featured": false,
+      "fr": {
+        "title": "À toute vitesse",
+        "tagline": "Le circuit, le casque, le drapeau à damier.",
+        "description": "Casque vissé sur les oreilles, votre animal pilote un bolide de course, double tout le monde et franchit la ligne en vainqueur."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 2,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic motor racing circuit, the pet wearing a racing helmet driving an original unbranded race car, motion blur, checkered flag finish.",
+        "wardrobe": "racing helmet and suit, unbranded",
+        "musicMood": "driving-rock"
+      }
+    },
+    {
+      "slug": "dj-superstar",
+      "category": "scene",
+      "featured": false,
+      "fr": {
+        "title": "DJ superstar",
+        "tagline": "Casque sur les oreilles, la piste s'enflamme.",
+        "description": "Derrière les platines d'un club mythique, votre animal lance le morceau de la soirée et fait lever toutes les pattes."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 1,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic nightclub, the pet wearing DJ headphones behind turntables, laser beams, dancing crowd silhouettes, haze.",
+        "wardrobe": "DJ headphones",
+        "musicMood": "house-original"
+      }
+    },
+    {
+      "slug": "sa-majeste",
+      "category": "epopees",
+      "featured": true,
+      "fr": {
+        "title": "Sa Majesté",
+        "tagline": "Une couronne, un trône, tout un royaume.",
+        "description": "Couronne dorée et cape d'hermine : votre animal traverse la salle du trône sous les révérences de la cour, puis salue son peuple au balcon."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic royal palace throne room, the pet wearing a golden crown and ermine cape, slow majestic walk, candlelight, velvet drapes.",
+        "wardrobe": "golden crown, ermine cape",
+        "musicMood": "baroque-fanfare"
+      }
+    },
+    {
+      "slug": "surfeur-de-l-extreme",
+      "category": "sport",
+      "featured": false,
+      "fr": {
+        "title": "Surfeur de l'extrême",
+        "tagline": "La plus belle vague de l'été.",
+        "description": "Planche jaune et vague turquoise : votre animal prend une vague géante, glisse dans le tube et ressort sous les acclamations de la plage."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 2,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic big wave surfing, the pet riding a yellow surfboard on a turquoise wave, face fully visible, water spray, sunny.",
+        "wardrobe": "yellow surfboard",
+        "musicMood": "surf-guitar-original"
+      }
+    },
+    {
+      "slug": "bienvenue-au-far-west",
+      "category": "epopees",
+      "featured": false,
+      "fr": {
+        "title": "Bienvenue au Far West",
+        "tagline": "Le shérif le plus poilu de l'Ouest.",
+        "description": "Chapeau de cow-boy et étoile de shérif : votre animal pousse les portes du saloon, remet de l'ordre en ville et repart au soleil couchant."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic western town at sunset, the pet wearing a cowboy hat and sheriff star, saloon doors swinging, dust, wide desert vista.",
+        "wardrobe": "cowboy hat, bandana, sheriff star",
+        "musicMood": "western-whistle-original"
+      }
+    },
+    {
+      "slug": "joyeux-anniversaire",
+      "category": "fetes",
+      "featured": true,
+      "fr": {
+        "title": "Joyeux anniversaire",
+        "tagline": "Des ballons, un gâteau, une star à l'honneur.",
+        "description": "Chapeau pointu, pluie de confettis et gâteau géant : votre animal souffle ses bougies au cœur d'une fête inoubliable. Idéal à offrir."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic birthday party, the pet wearing a party hat in front of a large cake with candles, balloons, confetti rain, warm joyful light.",
+        "wardrobe": "party hat",
+        "musicMood": "birthday-original"
+      }
+    },
+    {
+      "slug": "agents-secrets",
+      "category": "heros",
+      "featured": true,
+      "idealForGroups": true,
+      "fr": {
+        "title": "Les agents secrets",
+        "tagline": "Lunettes noires, nœud papillon, mission accomplie.",
+        "description": "Une mission ultra-confidentielle, des lasers à esquiver et une sortie tout en élégance. Une aventure parfaite pour un duo ou un trio."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "Photorealistic cinematic spy adventure at night, the pets as original secret agents wearing sunglasses and bow ties, sneaking past laser beams in a museum, stylish exit.",
+        "wardrobe": "sunglasses, bow tie, tuxedo collar",
+        "musicMood": "spy-jazz-original"
+      }
+    },
+    {
+      "slug": "sur-mesure",
+      "category": "epopees",
+      "featured": false,
+      "custom": true,
+      "fr": {
+        "title": "Votre idée, votre film",
+        "tagline": "Racontez-nous l'aventure, on s'occupe du reste.",
+        "description": "Décrivez en quelques mots l'aventure dont vous rêvez pour votre animal : nous la mettons en scène."
+      },
+      "species": [
+        "cat",
+        "dog",
+        "rabbit",
+        "other"
+      ],
+      "minAnimals": 1,
+      "maxAnimals": 3,
+      "production": {
+        "scenePrompt": "{customer_prompt}",
+        "wardrobe": "from customer description",
+        "musicMood": "auto"
+      }
+    }
+  ]
+}

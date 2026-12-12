@@ -1,0 +1,10 @@
+{
+  "test": "A-P1-ski",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "jobId": "01a26561-45c9-7580-ad99-28fbc88075df",
+  "seconds": 24,
+  "costUsdEstimate": 0.15,
+  "output": "output.png"
+}

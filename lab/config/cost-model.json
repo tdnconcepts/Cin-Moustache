@@ -1,0 +1,27 @@
+{
+  "_comment": "Hypothèses du coût par commande finalisée. Modifier ici, puis : node lab/lab.mjs cost",
+  "eurPerUsd": 0.926,
+  "eurPerUsdSource": "1 EUR ≈ 1,08 USD début décembre 2026 (https://www.poundsterlinglive.com/data/currencies/eur-pairs/EURUSD-exchange-rate) — à mettre à jour",
+  "targetEurPerOrder": 2.5,
+  "film": {
+    "aiShots": 3,
+    "secondsPerShot": 5,
+    "_structure": "intro animée 2 s (photo « Votre animal ») + 3 plans IA de 5 s + écran de fin 3 s = 20 s ; seuls les plans IA coûtent"
+  },
+  "attempts": {
+    "_comment": "Nombre moyen de générations par élément gardé (régénérations incluses). À recalibrer avec les résultats du labo.",
+    "shotImage": 1.5,
+    "shotVideo": 1.4
+  },
+  "preview": {
+    "_comment": "Aperçu gratuit : images personnalisées produites pour chaque visiteur, payeur ou non.",
+    "images": 1,
+    "attempts": 1.3,
+    "conversionRate": 0.15
+  },
+  "fixedUsdPerOrder": {
+    "_comment": "Montage (ffmpeg sur notre serveur), stockage, bande passante : estimation.",
+    "assembly": 0.01,
+    "storage": 0.01
+  }
+}

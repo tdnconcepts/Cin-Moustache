@@ -1,0 +1,12 @@
+{
+  "test": "M-A1-ski",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "sand-ai/magi-2/reference-to-video",
+  "jobId": "01a265a1-8ef9-7c61-ae69-736a59bd225c",
+  "seconds": 509,
+  "costUsdEstimate": 0.5,
+  "charged": "probable (vérifier le tableau de bord fal)",
+  "output": null,
+  "error": "fal : échec 422 [{\"loc\":[\"body\"],\"msg\":\"The content could not be processed because it contained material flagged by a content checker.\",\"type\":\"content_policy_violation\",\"url\":\"https://docs.fal.ai/errors#content_policy_violation\",\"input\":{}}]"
+}

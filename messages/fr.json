@@ -1,0 +1,512 @@
+{
+  "brand": {
+    "name": "MyPetMovie",
+    "tagline": "Votre animal. La star de son propre film."
+  },
+  "common": {
+    "cta": "Créer le film de mon animal",
+    "ctaShort": "Créer mon film",
+    "freePreview": "Aperçu personnalisé gratuit",
+    "noAccount": "Sans création de compte",
+    "back": "Retour",
+    "continue": "Continuer",
+    "close": "Fermer",
+    "loading": "Un instant…",
+    "placeholderMedia": "Visuel provisoire",
+    "illustrationMedia": "Illustration",
+    "simulation": "Simulation",
+    "testPrice": "prix de test",
+    "retry": "Réessayer",
+    "play": "Lire la vidéo",
+    "pause": "Mettre en pause",
+    "skipToContent": "Aller au contenu"
+  },
+  "nav": {
+    "adventures": "Les aventures",
+    "how": "Comment ça marche",
+    "faq": "Questions",
+    "home": "Accueil MyPetMovie"
+  },
+  "species": {
+    "cat": "Chat",
+    "dog": "Chien",
+    "rabbit": "Lapin",
+    "other": "Autre"
+  },
+  "home": {
+    "meta": {
+      "title": "MyPetMovie — Votre animal, la star de son propre film",
+      "description": "Envoyez quelques photos de votre chat, de votre chien ou de votre lapin, choisissez une aventure et découvrez un film de 20 secondes dont il est le héros. Aperçu personnalisé gratuit."
+    },
+    "hero": {
+      "eyebrow": "Films personnalisés pour chats, chiens et compagnie",
+      "title1": "Votre animal.",
+      "title2": "La star de son propre film.",
+      "lead": "Envoyez ses photos, choisissez une aventure : il devient skieur, super-héros ou roi de la danse dans un vrai petit film de cinéma. Le sien, pas celui d'un animal qui lui ressemble.",
+      "bullets": [
+        "Aperçu personnalisé offert",
+        "Sans compte, en 3 minutes",
+        "Vous ne payez que si vous adorez"
+      ],
+      "posterLabel": "Exemple d'aventure : {title}",
+      "yourPet": "Votre animal",
+      "counter": "{count} animaux sont déjà passés devant la caméra",
+      "counterZero": "{count} animal pour l'instant : le vôtre sera peut-être le premier devant la caméra",
+      "counterOne": "{count} animal est déjà passé devant la caméra"
+    },
+    "proof": {
+      "before": "Sa photo",
+      "after": "Son film",
+      "caption": "C'est bien lui : son pelage, ses taches, son regard.",
+      "note": "Images d'illustration créées pour présenter le service : ce ne sont pas les photos ni le film d'un client.",
+      "noteDrawn": "Illustration provisoire : ces images dessinées seront remplacées par de véritables exemples de films avant l'ouverture du service."
+    },
+    "steps": {
+      "title": "Trois scènes, et *c'est dans la boîte*",
+      "items": [
+        {
+          "title": "Envoyez ses photos",
+          "text": "Quelques photos bien nettes prises avec votre téléphone suffisent. Jusqu'à trois animaux par film."
+        },
+        {
+          "title": "Choisissez son aventure",
+          "text": "Ski, concert, espace, Noël… Parcourez le catalogue ou racontez-nous votre propre idée."
+        },
+        {
+          "title": "Découvrez son film",
+          "text": "Recevez d'abord un aperçu gratuit. S'il vous plaît, nous tournons le film complet de 20 secondes."
+        }
+      ]
+    },
+    "catalog": {
+      "title": "Quelle aventure pour *votre vedette* ?",
+      "lead": "Ski, concert, espace, Noël… À chaque aventure son décor et son costume.",
+      "all": "Toutes",
+      "showAll": "Voir les {n} aventures",
+      "choose": "Choisir cette aventure",
+      "chooseShort": "Choisir",
+      "groups": "Idéal à plusieurs",
+      "customBadge": "Sur mesure",
+      "upTo": "Jusqu'à {n} animaux",
+      "solo": "Pour un animal",
+      "note": "Images d'illustration créées pour présenter les aventures : ce ne sont pas des films de clients.",
+      "filters": "Filtrer les aventures",
+      "noteDrawn": "Clips provisoires dessinés pour la maquette. Les vrais films sont photoréalistes."
+    },
+    "receive": {
+      "title": "Un vrai petit film, *à garder et à partager*",
+      "offer": "Avant de payer quoi que ce soit, vous recevez une image de votre animal dans l'aventure choisie. Elle vous plaît ? Le film complet prend vie. Sinon, vous ne nous devez rien.",
+      "items": [
+        {
+          "title": "20 secondes de cinéma",
+          "text": "Un film vertical en haute définition (1080p), pensé pour le téléphone."
+        },
+        {
+          "title": "Musique et bruitages",
+          "text": "Une bande-son originale accordée à l'aventure choisie."
+        },
+        {
+          "title": "Votre animal, vraiment",
+          "text": "Jusqu'à trois compagnons reconnaissables dans le même film."
+        },
+        {
+          "title": "À vous pour toujours",
+          "text": "Téléchargement immédiat, partage en un geste, lien sécurisé envoyé par e-mail."
+        }
+      ],
+      "priceLabel": "Le film complet",
+      "priceNote": "Aperçu gratuit inclus · option 4K à {price}",
+      "testNote": "Tarifs de test affichés pendant le développement : les prix définitifs ne sont pas encore fixés."
+    },
+    "trust": {
+      "items": [
+        {
+          "title": "Vos photos restent privées",
+          "text": "Elles servent uniquement à créer votre film. Elles ne sont ni publiées, ni revendues, et vous pouvez les supprimer vous-même depuis la page de votre création."
+        },
+        {
+          "title": "Paiement sécurisé",
+          "text": "Apple Pay, Google Pay ou carte bancaire. Vos coordonnées de paiement ne sont jamais stockées chez nous."
+        },
+        {
+          "title": "Vous voyez avant de payer",
+          "text": "L'aperçu personnalisé est offert. Vous ne payez que si vous souhaitez le film complet."
+        }
+      ]
+    },
+    "faq": {
+      "title": "On vous dit *tout*",
+      "items": [
+        {
+          "q": "Est-ce vraiment mon animal dans le film ?",
+          "a": "Oui, c'est tout le principe. Le film est créé à partir des photos que vous envoyez, pour que votre compagnon soit reconnaissable : son pelage, ses marques, son allure. Plus vos photos sont nettes et variées, plus le résultat lui ressemble."
+        },
+        {
+          "q": "Quelles photos faut-il envoyer ?",
+          "a": "Des photos nettes, prises à la lumière du jour, où l'on voit bien sa tête et son corps. Idéalement trois à six photos par animal, sous différents angles. Évitez les photos floues, très sombres ou avec des filtres."
+        },
+        {
+          "q": "Combien d'animaux peuvent jouer dans le même film ?",
+          "a": "Jusqu'à trois. Certaines aventures sont prévues pour un seul animal ; elles vous sont proposées en fonction de votre petite troupe."
+        },
+        {
+          "q": "L'aperçu est-il vraiment gratuit ?",
+          "a": "Oui. Vous recevez gratuitement une image personnalisée de votre animal dans l'aventure choisie, sans carte bancaire. Vous décidez ensuite si vous souhaitez le film complet."
+        },
+        {
+          "q": "Combien de temps faut-il pour recevoir le film ?",
+          "a": "Quelques minutes en général. Vous pouvez fermer la page : un lien sécurisé vous est envoyé par e-mail pour retrouver votre film à tout moment."
+        },
+        {
+          "q": "Faut-il créer un compte ?",
+          "a": "Non. Votre adresse e-mail suffit pour recevoir le lien vers votre film."
+        },
+        {
+          "q": "Que deviennent mes photos ?",
+          "a": "Elles sont conservées de façon privée, uniquement pour réaliser votre film. Elles ne sont jamais publiées ni partagées avec d'autres clients. Sans commande, elles sont supprimées automatiquement au bout de quelques jours, et vous pouvez les supprimer vous-même depuis la page de votre création."
+        },
+        {
+          "q": "Puis-je offrir un film ?",
+          "a": "Bien sûr : une fois le film prêt, vous le téléchargez et l'envoyez à qui vous voulez. Les aventures « Joyeux anniversaire » et « La mission de Noël » sont faites pour ça."
+        }
+      ]
+    },
+    "final": {
+      "title": "Et si c'était lui, *la prochaine vedette* ?",
+      "text": "L'aperçu est offert. Il ne vous faut que quelques photos et trois minutes."
+    }
+  },
+  "footer": {
+    "about": "Des films personnalisés, drôles et tendres, dont votre animal est le héros.",
+    "explore": "Découvrir",
+    "legalTitle": "Informations",
+    "legal": "Mentions légales",
+    "terms": "Conditions de vente",
+    "privacy": "Confidentialité",
+    "contact": "Contact",
+    "rights": "© {year} MyPetMovie. Tous droits réservés.",
+    "dev": "Version de développement : génération, paiement et e-mails sont simulés."
+  },
+  "create": {
+    "meta": {
+      "title": "Créer le film de mon animal — MyPetMovie"
+    },
+    "stepOf": "Étape {n} sur 3",
+    "steps": [
+      "Vos animaux",
+      "L'aventure",
+      "Aperçu gratuit"
+    ],
+    "quit": "Quitter",
+    "resume": "Reprise de votre création en cours…",
+    "animals": {
+      "title": "Qui est la vedette ?",
+      "cardTitle": "Animal {n}",
+      "nameLabel": "Son prénom",
+      "namePlaceholder": "Par exemple : Caramel",
+      "nameOptional": "facultatif",
+      "speciesLabel": "C'est un…",
+      "dropHint": "ou glissez-les ici",
+      "browse": "Choisir des photos",
+      "more": "Ajouter",
+      "count": "{n} sur {max} photos",
+      "countOne": "1 photo — ajoutez-en deux ou trois de plus pour un meilleur résultat",
+      "uploading": "Envoi en cours…",
+      "removePhoto": "Retirer cette photo",
+      "removeAnimal": "Retirer cet animal",
+      "addAnimal": "Ajouter un autre animal",
+      "addAnimalHint": "Jusqu'à 3 animaux par film",
+      "privacy": "Vos photos restent privées et ne servent qu'à créer votre film.",
+      "photoAlt": "Photo {n} de {name}",
+      "unnamed": "votre animal",
+      "whoLead": "Commençons par faire connaissance. Vous pourrez ajouter d'autres compagnons ensuite.",
+      "nextTitle": "Qui l'accompagne ?",
+      "nextLead": "Présentez-nous le compagnon suivant.",
+      "photosTitle": "Les photos de {name}",
+      "photosTitleFallback": "Ses photos",
+      "photosLead": "Choisissez quelques photos nettes, déjà dans votre téléphone ou votre ordinateur.",
+      "troupe": "Votre troupe"
+    },
+    "tips": {
+      "title": "Les bonnes photos",
+      "good": [
+        "Nette, en plein jour",
+        "On le voit en entier"
+      ],
+      "bad": [
+        "Floue, sombre ou de dos"
+      ],
+      "goodLabel": "Idéal",
+      "badLabel": "À éviter",
+      "ideal": "Idéalement 3 à 6 photos, sous plusieurs angles."
+    },
+    "adventure": {
+      "title": "Quelle aventure pour {names} ?",
+      "titleFallback": "Quelle aventure pour votre vedette ?",
+      "lead": "Choisissez un film. Vous verrez un aperçu gratuit avant toute décision.",
+      "all": "Toutes",
+      "selected": "Aventure choisie",
+      "select": "Choisir",
+      "hidden": "{n} aventure(s) masquée(s) car non adaptée(s) à votre troupe.",
+      "customTitle": "Votre idée, votre film",
+      "customLabel": "Racontez l'aventure en quelques phrases",
+      "customPlaceholder": "Exemple : Caramel est pâtissier à Paris, il prépare un immense gâteau à la crème et finit par en mettre partout.",
+      "customHint": "Avec des mots simples : le lieu, ce que fait votre animal, l'ambiance.",
+      "customCount": "{n} / {max} caractères",
+      "barEmpty": "Choisissez une aventure pour continuer",
+      "barChosen": "Votre choix :",
+      "submit": "Voir mon aperçu gratuit",
+      "submitting": "C'est parti…",
+      "freeNote": "Gratuit · sans carte bancaire"
+    }
+  },
+  "order": {
+    "meta": {
+      "title": "Votre film — MyPetMovie"
+    },
+    "ref": "Commande {ref}",
+    "notFound": {
+      "title": "Ce lien ne correspond à aucun film",
+      "text": "Vérifiez que le lien de votre e-mail est complet, ou commencez une nouvelle création.",
+      "cta": "Créer un film"
+    },
+    "draft": {
+      "title": "Votre création n'est pas terminée",
+      "text": "Reprenez là où vous vous êtes arrêté pour recevoir votre aperçu gratuit.",
+      "cta": "Reprendre ma création"
+    },
+    "previewPending": {
+      "title": "Votre aperçu se prépare…",
+      "lead": "Encore quelques secondes : nous installons {names} dans le décor.",
+      "messages": [
+        "Nous regardons ses photos de près…",
+        "Choix du costume…",
+        "Réglage des lumières…",
+        "Dernier coup de brosse…",
+        "Silence, on tourne !"
+      ],
+      "queued": "Dans la file d'attente",
+      "processing": "Création en cours"
+    },
+    "previewFailed": {
+      "title": "Oups, la prise est ratée",
+      "text": "Un souci technique a interrompu la création de votre aperçu. Rien n'est perdu : vos photos sont bien là.",
+      "cta": "Relancer mon aperçu",
+      "limit": "Plusieurs essais ont échoué : nous préférons ne pas insister. Vous pouvez recommencer une création avec d'autres photos.",
+      "limitCta": "Recommencer une création"
+    },
+    "previewReady": {
+      "title": "{names} dans « {adventure} »",
+      "lead": "Voici la première image. Imaginez maintenant la scène qui s'anime : 20 secondes de film, avec musique et bruitages.",
+      "offered": "Cet aperçu vous est offert.",
+      "ctaPrice": "Donner vie à mon film — {price}",
+      "includes": [
+        "Film de 20 secondes, format vertical",
+        "Haute définition 1080p, musique et bruitages",
+        "Téléchargement et partage illimités"
+      ],
+      "another": "Essayer une autre aventure",
+      "anotherHint": "Une nouvelle création démarre, avec un nouvel aperçu gratuit.",
+      "simNote": "Mode simulation : cette image est un simple montage de test réalisé avec vos photos. Ce n'est pas une véritable génération personnalisée.",
+      "alt": "Aperçu de {names} dans l'aventure {adventure}",
+      "retention": "Votre aperçu et vos photos sont conservés {days} jours. Sans commande passé ce délai, ils sont supprimés automatiquement.",
+      "barLabel": "Le film complet de 20 secondes"
+    },
+    "videoPending": {
+      "title": "Moteur… Action !",
+      "lead": "Le film de {names} est en cours de tournage.",
+      "messages": [
+        "Installation du décor…",
+        "Votre vedette entre en scène…",
+        "Tournage des plans…",
+        "Ajout de la musique et des bruitages…",
+        "Montage final…"
+      ],
+      "closeTitle": "Vous pouvez fermer cette page",
+      "closeText": "Un lien sécurisé vient d'être envoyé à {email}. Il vous permettra de retrouver votre film à tout moment.",
+      "eta": "Cela prend généralement quelques minutes."
+    },
+    "videoFailed": {
+      "title": "Coupez ! On la refait",
+      "text": "Un souci technique a interrompu le tournage. Votre paiement est bien enregistré : relancez la création, sans rien repayer.",
+      "cta": "Relancer mon film",
+      "limitTitle": "Ce tournage a besoin d'un coup de main",
+      "limit": "Malgré plusieurs essais, le tournage n'a pas abouti. Votre paiement est bien enregistré et votre commande est signalée à notre équipe : inutile de relancer pour l'instant."
+    },
+    "ready": {
+      "title": "Le film de {names} est prêt !",
+      "lead": "Installez-vous confortablement. Et n'oubliez pas de le montrer à la vedette.",
+      "download": "Télécharger le film",
+      "share": "Partager",
+      "shareTitle": "Faites-le découvrir",
+      "shareNative": "Partager…",
+      "whatsapp": "WhatsApp",
+      "facebook": "Facebook",
+      "email": "E-mail",
+      "copy": "Copier le lien",
+      "copied": "Lien copié !",
+      "shareText": "Regardez, {names} a tourné son propre film !",
+      "shareNote": "Le lien partagé montre uniquement le film, jamais vos photos.",
+      "optionsTitle": "Options",
+      "watermarkTitle": "Sans filigrane",
+      "watermarkText": "Retirez le petit logo MyPetMovie du film. C'est gratuit.",
+      "watermarkOn": "Filigrane retiré",
+      "watermarkOff": "Retirer le filigrane",
+      "upgradeTitle": "Version 4K",
+      "upgradeText": "Une image ultra-détaillée, idéale pour la télévision.",
+      "upgradeCta": "Passer en 4K — {price}",
+      "upgradeDone": "Version 4K activée",
+      "upgradePay": "Régler avec",
+      "another": "Créer une autre aventure",
+      "anotherText": "Une autre idée de rôle pour votre vedette ?",
+      "simNote": "Mode simulation : ce film est un clip provisoire, pas une véritable génération personnalisée. Le filigrane et la 4K sont simulés.",
+      "watermark": "MyPetMovie"
+    },
+    "inbox": {
+      "title": "E-mails simulés",
+      "text": "En développement, aucun e-mail n'est réellement envoyé. Voici ce que le client recevrait :",
+      "to": "À : {email}",
+      "open": "Ouvrir le lien sécurisé"
+    },
+    "erase": {
+      "linkOrder": "Supprimer ma création et mes photos",
+      "linkPhotos": "Supprimer mes photos",
+      "orderTitle": "Supprimer cette création ?",
+      "orderText": "Vos photos, votre aperçu et cette création seront effacés définitivement. Ce lien ne fonctionnera plus.",
+      "photosTitle": "Supprimer vos photos ?",
+      "photosText": "Vos photos et l'image d'aperçu seront effacées définitivement. Votre film reste disponible sur cette page.",
+      "confirm": "Oui, supprimer",
+      "cancel": "Annuler",
+      "doneTitle": "C'est supprimé",
+      "doneText": "Vos photos et votre création ont été effacées. Merci de votre visite.",
+      "doneCta": "Revenir à l'accueil",
+      "photosDone": "Vos photos ont été supprimées. Votre film reste disponible ici."
+    }
+  },
+  "checkout": {
+    "meta": {
+      "title": "Paiement — MyPetMovie"
+    },
+    "title": "Plus qu'une étape avant le tournage",
+    "back": "Revenir à mon aperçu",
+    "summary": "Votre commande",
+    "film": "Film personnalisé de 20 secondes",
+    "filmDetail": "« {adventure} » avec {names}",
+    "upgrade": "Option 4K",
+    "upgradeDetail": "Image ultra-détaillée, idéale pour la télévision",
+    "total": "Total",
+    "testPricing": "Prix de test — tarifs non définitifs.",
+    "emailLabel": "Votre adresse e-mail",
+    "emailHint": "Pour vous envoyer le lien sécurisé vers votre film. Pas de compte, pas de publicité.",
+    "emailPlaceholder": "prenom@exemple.fr",
+    "methodLabel": "Moyen de paiement",
+    "methods": {
+      "apple_pay": "Apple Pay",
+      "google_pay": "Google Pay",
+      "card": "Carte bancaire"
+    },
+    "cardNumber": "Numéro de carte",
+    "cardExpiry": "Expiration",
+    "cardCvc": "Cryptogramme",
+    "cardTest": "Carte de test préremplie. Ne saisissez jamais de vraie carte ici.",
+    "walletTest": "{method} sera proposé ici. En simulation, le bouton ci-dessous valide un paiement fictif.",
+    "pay": "Payer {price}",
+    "paying": "Paiement en cours…",
+    "secure": "Paiement sécurisé. Vos coordonnées bancaires ne sont jamais stockées par MyPetMovie.",
+    "terms": "En payant, vous acceptez nos conditions de vente.",
+    "testBanner": "Paiement fictif : aucun montant ne sera débité et aucune donnée bancaire n'est transmise.",
+    "simulateDecline": "Simuler un paiement refusé",
+    "declined": "Le paiement a été refusé. Vérifiez votre moyen de paiement ou essayez-en un autre."
+  },
+  "film": {
+    "meta": {
+      "title": "Un film MyPetMovie"
+    },
+    "title": "{names} dans « {adventure} »",
+    "titleFallback": "Un film MyPetMovie",
+    "lead": "Un film personnalisé, tourné pour une vraie petite vedette.",
+    "cta": "Créer le film de mon animal",
+    "ctaText": "Et le vôtre, quel rôle lui irait le mieux ?",
+    "notFound": "Ce film n'est pas disponible.",
+    "simNote": "Mode simulation : ce film est un clip provisoire, pas une véritable génération personnalisée."
+  },
+  "notFound": {
+    "meta": {
+      "title": "Page introuvable — MyPetMovie"
+    },
+    "scene": "Scène 404",
+    "title": "Coupez ! *Cette page n'existe pas.*",
+    "text": "Le lien est peut-être incomplet, ou la page a changé d'adresse. Rien de grave : le tournage continue par ici.",
+    "home": "Revenir à l'accueil"
+  },
+  "errors": {
+    "unexpected": "Une erreur inattendue est survenue. Merci de réessayer.",
+    "generation_budget_reached": "Votre film ne peut pas être lancé pour le moment. Réessayez un peu plus tard, sans repayer.",
+    "generation_not_configured": "Votre film ne peut pas être lancé pour le moment. Réessayez un peu plus tard, sans repayer.",
+    "network": "Connexion impossible. Vérifiez votre accès à Internet et réessayez.",
+    "not_found": "Élément introuvable.",
+    "order_not_found": "Commande introuvable.",
+    "order_locked": "Cette création est déjà en cours : elle ne peut plus être modifiée.",
+    "too_many_animals": "Un film peut réunir trois animaux au maximum.",
+    "last_animal": "Il faut au moins un animal dans le film.",
+    "animal_not_found": "Animal introuvable.",
+    "too_many_photos": "Six photos par animal au maximum.",
+    "photo_invalid": "Cette image n'a pas pu être lue. Essayez avec une photo JPEG ou PNG.",
+    "photo_too_large": "Cette photo est trop lourde (15 Mo maximum).",
+    "photo_too_small": "Cette photo est trop petite. Choisissez-en une plus grande.",
+    "photo_not_found": "Photo introuvable.",
+    "photos_required": "Ajoutez au moins une photo pour chaque animal.",
+    "adventure_required": "Choisissez une aventure pour continuer.",
+    "adventure_incompatible": "Cette aventure n'est pas adaptée à votre troupe. Choisissez-en une autre.",
+    "custom_prompt_required": "Décrivez votre idée en une phrase ou deux (10 caractères minimum).",
+    "template_not_found": "Cette aventure n'est plus disponible.",
+    "nothing_to_retry": "Il n'y a rien à relancer pour le moment.",
+    "order_not_payable": "Cette commande ne peut pas être réglée pour le moment.",
+    "order_not_paid": "Cette option est disponible après l'achat du film.",
+    "already_upgraded": "La version 4K est déjà activée.",
+    "email_invalid": "Merci d'indiquer une adresse e-mail valide.",
+    "payment_method_invalid": "Choisissez un moyen de paiement.",
+    "payment_declined": "Le paiement a été refusé. Vérifiez votre moyen de paiement ou essayez-en un autre.",
+    "busy": "Une action est déjà en cours pour cette commande. Patientez un instant.",
+    "unauthorized": "Accès refusé.",
+    "too_many_orders": "Vous avez commencé beaucoup de créations en peu de temps. Merci de réessayer dans une heure.",
+    "too_many_uploads": "Vous avez envoyé beaucoup de photos en peu de temps. Merci de patienter un peu avant d'en ajouter.",
+    "preview_limit": "Vous avez déjà reçu plusieurs aperçus gratuits aujourd'hui. Vous pourrez en demander un nouveau demain.",
+    "retry_limit": "Plusieurs essais ont déjà échoué : il n'est plus possible de relancer vous-même cette création.",
+    "erase_unavailable": "La suppression n'est pas possible pour le moment. Réessayez une fois la création terminée.",
+    "already_erased": "Vos photos ont déjà été supprimées."
+  },
+  "emails": {
+    "confirmation": {
+      "subject": "Votre film MyPetMovie est en tournage ({ref})",
+      "body": "Bonjour,\n\nMerci pour votre commande {ref}. Le film de votre vedette est en cours de création.\n\nRetrouvez-le à tout moment grâce à votre lien sécurisé :\n{link}\n\nGardez ce lien pour vous : il donne accès à votre commande.\n\nÀ très vite,\nL'équipe MyPetMovie"
+    },
+    "ready": {
+      "subject": "C'est prêt ! Le film de votre vedette vous attend ({ref})",
+      "body": "Bonjour,\n\nLe tournage est terminé : votre film MyPetMovie est prêt.\n\nRegardez-le, téléchargez-le et partagez-le ici :\n{link}\n\nBonne séance,\nL'équipe MyPetMovie"
+    },
+    "failed": {
+      "subject": "Un contretemps sur votre film MyPetMovie ({ref})",
+      "body": "Bonjour,\n\nUn souci technique a interrompu la création de votre film (commande {ref}). Votre paiement est bien enregistré et rien n'est perdu.\n\nVous pouvez relancer la création, sans rien repayer, depuis votre lien sécurisé :\n{link}\n\nToutes nos excuses pour ce contretemps,\nL'équipe MyPetMovie"
+    },
+    "failedFinal": {
+      "subject": "Votre film MyPetMovie a besoin de notre aide ({ref})",
+      "body": "Bonjour,\n\nMalgré plusieurs essais, la création de votre film (commande {ref}) n'a pas abouti. Votre paiement est bien enregistré et votre commande est signalée à notre équipe.\n\nVous retrouverez l'état de votre commande à tout moment ici :\n{link}\n\nToutes nos excuses pour ce contretemps,\nL'équipe MyPetMovie"
+    }
+  },
+  "legal": {
+    "draftNotice": "Page provisoire. Le contenu juridique définitif sera rédigé avant l'ouverture du service.",
+    "mentions": {
+      "title": "Mentions légales",
+      "body": "Éditeur du site, hébergeur et coordonnées de contact seront indiqués ici."
+    },
+    "terms": {
+      "title": "Conditions générales de vente",
+      "body": "Les conditions de vente (prix, livraison du film, droit de rétractation pour les contenus numériques, réclamations) seront détaillées ici."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "body": "Vos photos servent uniquement à créer votre film. Cette page précisera les durées de conservation, vos droits (accès, suppression) et la manière de les exercer."
+    }
+  }
+}

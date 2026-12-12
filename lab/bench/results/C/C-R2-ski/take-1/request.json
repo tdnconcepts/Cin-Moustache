@@ -1,0 +1,12 @@
+{
+  "endpoint": "fal-ai/recast-pro",
+  "input": {
+    "prompt": "Replace the ginger cat with @Image1. The cat is exactly the cat from the reference photos: a Somali-type long-haired cat with a ticked ruddy-brown coat, darker dorsal stripe, large tufted ears, green-yellow eyes, white chin and chest, and a very bushy tail with a dark tip. Keep the same face, fur texture, colours, markings and proportions. It stays a real cat with natural anatomy and four paws.",
+    "video_url": "@TPL_SKI",
+    "reference_image_urls": [
+      "@REF_FACE",
+      "@REF_BODY"
+    ],
+    "resolution": "480p"
+  }
+}

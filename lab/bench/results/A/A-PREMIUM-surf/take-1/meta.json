@@ -1,0 +1,10 @@
+{
+  "test": "A-PREMIUM-surf",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "fal-ai/kling-video/o3/pro/reference-to-video",
+  "jobId": "01a26571-67d9-76a2-b1a4-ea660cf58186",
+  "seconds": 147,
+  "costUsdEstimate": 0.56,
+  "output": "output.mp4"
+}

@@ -1,0 +1,10 @@
+{
+  "test": "W-B3-drole",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "alibaba/wan-3.0/reference-to-video",
+  "jobId": "01a2659c-8082-70d1-9ba2-bf22069ebdd6",
+  "seconds": 173,
+  "costUsdEstimate": 0.5,
+  "output": "output.mp4"
+}

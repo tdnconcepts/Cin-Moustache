@@ -1,0 +1,54 @@
+{
+  "id": "danse",
+  "templateSlug": "roi-de-la-danse",
+  "title": "Le roi de la danse",
+  "durationSeconds": 20,
+  "aspectRatio": "9:16",
+  "wardrobe": "black fedora, sparkling sequin jacket (original design, no existing artist's outfit)",
+  "style": "Photorealistic cinematic concert footage, dramatic spotlights, haze, lens flares, shallow depth of field, shot on a professional cinema camera",
+  "identity": "The {species} is exactly the animal from the reference photo: {animal}. Keep its exact coat colours, markings, eye colour, ear shape and proportions. It stays a real animal (no human body, no anthropomorphic face).",
+  "negative": "extra limbs, extra tails, deformed paws, human hands, text, watermark, logo, famous artist, cartoon",
+  "structure": [
+    { "type": "intro", "seconds": 2, "text": "Avec {name}" },
+    { "type": "shot", "id": "s1" },
+    { "type": "shot", "id": "s2" },
+    { "type": "shot", "id": "s3" },
+    { "type": "outro", "seconds": 3, "text": "{name}, le roi de la danse" }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "name": "L'entrée en scène",
+      "seconds": 5,
+      "image": "Vertical 9:16. On a huge arena stage in the dark, a single spotlight hits the {species} standing on its hind legs centre stage, wearing a black fedora and a sparkling sequin jacket, crowd silhouettes in the foreground.",
+      "motion": "Spotlights switch on one after another, the {species} tips its fedora and strikes a pose, the crowd raises its arms, slow push-in of the camera.",
+      "motionReference": null
+    },
+    {
+      "id": "s2",
+      "name": "La choré",
+      "seconds": 5,
+      "image": "Vertical 9:16. The {species} in a black fedora and a sparkling sequin jacket dances on a concert stage, mid-move, colourful stage lights and haze, confetti in the air.",
+      "motion": "The {species} dances energetically in rhythm: side steps, a spin and a paw raised to the sky, confetti falling, the camera circles slowly around it.",
+      "motionReference": "assets/examples-src/roi-de-la-danse.mp4"
+    },
+    {
+      "id": "s3",
+      "name": "Le final",
+      "seconds": 5,
+      "image": "Vertical 9:16. Final pose: the {species} in a black fedora and sparkling sequin jacket raises a paw on the edge of the stage, confetti cannons firing, thousands of phone lights in the crowd.",
+      "motion": "Confetti cannons fire, the {species} holds its final pose then bows, the crowd cheers with phone lights waving, the camera rises slowly.",
+      "motionReference": null
+    }
+  ],
+  "audio": {
+    "music": "marketing/facebook/music.mp3",
+    "musicStart": 24.38,
+    "musicNote": "Morceau provisoire ; ambiance cible « funk-pop-original ».",
+    "sfx": [
+      { "at": "shot:s1", "offset": 0.2, "type": "thud" },
+      { "at": "shot:s3", "offset": 0.4, "type": "pop" },
+      { "at": "outro", "offset": 0.3, "type": "ding" }
+    ]
+  }
+}

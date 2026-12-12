@@ -1,0 +1,13 @@
+{
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "input": {
+    "prompt": "Vertical 9:16 photo. The cat stands on small skis on a sunny alpine slope wearing a small red knitted hat. The cat is exactly the cat from the reference photos: a Somali-type long-haired cat with a ticked ruddy-brown coat, darker dorsal stripe, large tufted ears, green-yellow eyes, white chin and chest, and a very bushy tail with a dark tip. Keep the same face, fur texture, colours, markings and proportions. It stays a real cat with natural anatomy and four paws. Photorealistic, natural fur detail, smooth natural motion, no text, no watermark.",
+    "image_urls": [
+      "@REF_FACE",
+      "@REF_BODY"
+    ],
+    "resolution": "1K",
+    "aspect_ratio": "9:16",
+    "num_images": 1
+  }
+}

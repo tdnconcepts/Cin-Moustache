@@ -1,0 +1,10 @@
+{
+  "endpoint": "fal-ai/kling-video/v3/standard/image-to-video",
+  "input": {
+    "prompt": "The cat skis down a sunny alpine slope wearing a small red knitted hat, carving turns in fresh powder, snow spraying, camera tracking alongside. The cat is exactly the cat from the reference photos: a Somali-type long-haired cat with a ticked ruddy-brown coat, darker dorsal stripe, large tufted ears, green-yellow eyes, white chin and chest, and a very bushy tail with a dark tip. Keep the same face, fur texture, colours, markings and proportions. It stays a real cat with natural anatomy and four paws. Photorealistic, natural fur detail, smooth natural motion, no text, no watermark.",
+    "start_image_url": "@STILL_SKI",
+    "duration": "5",
+    "generate_audio": false,
+    "negative_prompt": "extra legs, extra tails, deformed paws, morphing, human hands, cartoon, text, watermark, different cat, different coat colour"
+  }
+}

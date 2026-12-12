@@ -1,0 +1,10 @@
+{
+  "test": "M-B1-backflip",
+  "take": 1,
+  "provider": "fal",
+  "endpoint": "sand-ai/magi-2/reference-to-video",
+  "jobId": "01a2658d-756a-7cf2-85f3-9d0df07f9816",
+  "seconds": 808,
+  "costUsdEstimate": 0.5,
+  "output": "output.mp4"
+}
